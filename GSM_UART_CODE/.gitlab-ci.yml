@@ -1,0 +1,135 @@
+# This file is a template, and might need editing before it works on your project.
+# To contribute improvements to CI/CD templates, please follow the Development guide at:
+# https://docs.gitlab.com/ee/development/cicd/templates.html
+# This specific template is located at:
+# https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
+
+# This is a sample GitLab CI/CD configuration file that should run without any modifications.
+# It demonstrates a basic 3 stage CI/CD pipeline. Instead of real tests or scripts,
+# it uses echo commands to simulate the pipeline execution.
+#
+# A pipeline is composed of independent jobs that run scripts, grouped into stages.
+# Stages run in sequential order, but jobs within stages run in parallel.
+#
+# For more information, see: https://docs.gitlab.com/ee/ci/yaml/index.html#stages
+
+default:
+  image: docker.io/pulkitaras/cicd-dev:v2
+
+stages:          # List of stages for jobs, and their order of execution
+  - formating
+  - analysis
+  - test
+  - build
+  - deploy
+  - release
+
+
+format-job:    # This job runs in the analysis stage, which runs second.
+  stage: formating
+  script:
+    - make format && git diff --quiet
+
+mccabe-job:
+  stage: analysis
+  script:
+    - echo "Calculating McCabe complexity . . ."
+    - mkdir -p build/analysis/
+    - ls build/analysis
+    - make mccabe_analysis > build/analysis/mccabe.txt
+
+  artifacts:
+    reports: # Save job id for later use, do not export
+      dotenv: docs.env
+
+    paths:
+      - build/analysis/mccabe.txt
+    expire_in: 1 week
+
+static-analysis:
+  stage: analysis
+  script:
+    - mkdir -p build/analysis/
+    # - make cppcheck > build/analysis/cppcheck.txt
+    - make cppcheck
+    - make cppcheck-report
+
+  artifacts:
+    paths:
+      - cppcheck_report/*
+    expire_in: 1 week
+
+# unit-test-job:   # This job runs in the test stage.
+#   stage: test    # It only starts when the job in the build stage completes successfully.
+#   script:
+#     - make unit_tests
+#     - tar -czf test_coverage.tar.gz tests/coverage
+#     - echo "TEST_JOB_ID=$CI_JOB_ID" >> test.env
+#   artifacts:
+#     reports: # Save job id for later use, do not export
+#       dotenv: test.env
+#     paths:
+#       - tests/coverage/
+#       - test_coverage.tar.gz
+
+lint-test-job:   # This job also runs in the test stage.
+  stage: test    # It can run at the same time as unit-test-job (in parallel).
+  script:
+    - echo "Linting code... This will take about 10 seconds."
+    - echo "No lint issues found."
+mock-test:
+  stage: test
+  script:
+    - echo "Doing mock testing . . ."
+
+documentation:
+  stage: build
+  script:
+    - echo "Generating doxygen document .."
+    - make doxygen
+  
+  artifacts:
+    paths:
+      - docs/*
+    expire_in: 1 week
+
+build-job:       # This job runs in the build stage, which runs first.
+  stage: build
+  script:
+    - echo "Compiling the code..."
+    - export PATH="/home/dev/gcc-arm-none-eabi-10-2020-q4-major/bin:$PATH"
+    - make clean
+    - make all
+    - echo "Compile completed."
+
+  artifacts:
+    paths:
+      - bin/blinky_cmake.bin
+      - bin/blinky_cmake.elf
+      - bin/blinky_cmake.hex
+    expire_in: 1 week
+
+release_job:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG                 # Run this job when a tag is created
+  script:
+    - echo "running release_job"
+  release:                               # See https://docs.gitlab.com/ee/ci/yaml/#release for available properties
+    tag_name: '$CI_COMMIT_TAG'
+    description: '$CI_COMMIT_TAG'
+    assets:
+      links:
+        - name: 'binaries'
+          url: '${CI_PROJECT_URL}/-/jobs/artifacts/$CI_COMMIT_REF_NAME/raw/bin/controller.hex?job=build-job'
+        - name: 'code-complexity report'
+          url: '${CI_PROJECT_URL}/-/jobs/artifacts/$CI_COMMIT_REF_NAME/raw/build/analysis/mccabe.txt?job=mccabe-job'
+        - name: 'test-coverage-report'
+          url: '${CI_PROJECT_URL}/-/jobs/${TEST_JOB_ID}/artifacts/file/test_coverage.tar.gz'
+
+deploy-job:      # This job runs in the deploy stage.
+  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+  script:
+    - echo "Deploying application..."
+    - echo "Application successfully deployed."

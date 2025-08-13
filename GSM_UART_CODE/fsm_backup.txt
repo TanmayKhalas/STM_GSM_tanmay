@@ -1,0 +1,494 @@
+diff --git a/Core/Src/fsm.c b/Core/Src/fsm.c
+index ce8ba0b..c7c89e7 100644
+--- a/Core/Src/fsm.c
++++ b/Core/Src/fsm.c
+@@ -4,13 +4,56 @@
+ #include "stm32f2xx_hal.h"
+ #include "stm32f2xx_it.h"
+ //STM_PROJECT/GSM_UART_CODE/Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTPacket.h"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnect.h"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTPacket.h"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnect.h"
+ //#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/StackTrace.h"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnectClient.c"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSerializePublish.c"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSubscribeClient.c"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnectClient.c"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSerializePublish.c"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSubscribeClient.c"
+ //extern int MQTTSerialize_connect(unsigned char* buf, int buflen, MQTTPacket_connectData* options);
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/ssl.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/entropy.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/certs.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/net_sockets.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/error.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/ctr_drbg.h"
++//
++//#include "../../Middlewares/Third_Party/mbedTLS/library/ssl_tls.c"
++
++//#ifndef MBEDTLS_CONFIG_H
++//#define MBEDTLS_CONFIG_H
++
++//#include "mbedtls/config.h"
++
++// Enable necessary modules
++//#define MBEDTLS_NET_C
++//#define MBEDTLS_SSL_TLS_C
++//#define MBEDTLS_SSL_SRV_C
++//#define MBEDTLS_SSL_CLI_C
++//#define MBEDTLS_ENTROPY_C
++//#define MBEDTLS_CTR_DRBG_C
++//#define MBEDTLS_X509_CRT_PARSE_C
++//#define MBEDTLS_RSA_C
++//#define MBEDTLS_PK_C
++//
++//#include "mbedtls/check_config.h"
++//
++//#endif /* MBEDTLS_CONFIG_H */
++
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedtls\inlclude\mbedtls\ssl.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\entropy.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\ctr_drbg.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\error.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\net_sockets.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\certs.h"
++
++//#include "mbedtls/ssl.h"
++//#include "mbedtls/entropy.h"
++//#include "mbedtls/ctr_drbg.h"
++//#include "mbedtls/error.h"
++//#include "mbedtls/certs.h""
++
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ 
+ //extern DLLExport int MQTTSerialize_connect(unsigned char* buf, int buflen, MQTTPacket_connectData* options);
+@@ -61,6 +104,7 @@ modemConfig userModemConfig = {
+ 
+ uartTxArg g_stUartHttpCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, NULL, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -68,16 +112,24 @@ uartTxArg g_stUartHttpCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
+-		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
+-		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
+-		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 100000},			/// HTTP METHOD GET REQUEST
+-		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
+-		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
++
++
++		{(u8 *)MQTT_START, 						CC_NULL,		     			RESPONCE_MATCH,  (u8 *)CONNECT_OK, 0, 0, 3, 50000 },
++		{(u8 *)SEND_CMD_TO_SERVER, 				CC_NULL,		     			RESPONCE_MATCH,  (u8 *)START_SEND_RSP, 0, 0, 3, 50000},
++
++//		/* HTTP COMMUNICATION COMAND GET REQUEST*/
++//		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
++//		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
++//		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
++//		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 100000},			/// HTTP METHOD GET REQUEST
++//		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
++//		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
+ 
+ };
+-uartTxArg g_stUartHttpSCmd[] =
++
++uartTxArg g_stUartHttpPostCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -85,18 +137,21 @@ uartTxArg g_stUartHttpSCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
+-		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  		   /// INIT HTTP CONNECTION
++
++		/* HTTP COMMUNICATION COMAND POST REQUEST*/
++		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
+ 		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
+ 		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)ENABLE_HTTPS_CMD,				CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// ENABLE_HTTPS_SERVICE
+-		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
++		{(u8 *)CONFIG_HTTP_CONTENT_TYPE_CMD,    (u8 *)CONTENT_TYPE_ARG,			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER_1
++		{(u8 *)HTTTP_DATA_SEND_CMD,    			(u8 *)HTTP_DATA_SEND_ARG_VALUE, RESPONCE_MATCH,  (u8 *)HTTPS_RESP_DONLOAD, 0, 0, 3, 90000 },/// CONFIGURE HTTP SERVER_2
++		{(u8 *)HTTP_DATA_VALUE_TO_SEND,    	    (u8 *)END_OF_DATA, 				RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
++		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)POST_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)HATTP_ACTION_SUCCESS, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
+ 		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
+ 		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
+-		//{}
+ };
+-
+-uartTxArg g_stUartHttpPostCmd[] =
++uartTxArg g_stUartHttpSCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -104,18 +159,21 @@ uartTxArg g_stUartHttpPostCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
+-		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
++
++		/* HTTPS COMMUNICATION COMAND*/
++		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  		   /// INIT HTTP CONNECTION
+ 		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
+ 		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)CONFIG_HTTP_CONTENT_TYPE_CMD,    (u8 *)CONTENT_TYPE_ARG,			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER_1
+-		{(u8 *)HTTTP_DATA_SEND_CMD,    			(u8 *)HTTP_DATA_SEND_ARG_VALUE, RESPONCE_MATCH,  (u8 *)HTTPS_RESP_DONLOAD, 0, 0, 3, 90000 },/// CONFIGURE HTTP SERVER_2
+-		{(u8 *)HTTP_DATA_VALUE_TO_SEND,    	    (u8 *)END_OF_DATA, 				RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)POST_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)HATTP_ACTION_SUCCESS, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
++		{(u8 *)ENABLE_HTTPS_CMD,				CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// ENABLE_HTTPS_SERVICE
++		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
+ 		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
+ 		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
+ };
++
++
+ uartTxArg g_stUartMqttCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, NULL, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -123,6 +181,8 @@ uartTxArg g_stUartMqttCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
++
++		/* MQTT CONECTIVITY COMANDS*/
+ 		{ (u8 *)MQTT_START, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)CONNECT_OK, 0, 0, 3, 50000 },
+ 		{ (u8 *)SEND_CMD_TO_SERVER, 			CC_NULL,		     			RESPONCE_MATCH,  (u8 *)START_SEND_RSP, 0, 0, 3, 50000 },
+ 		{ (u8 *)MQTT_CONNECT, 					userModemConfig.topic_name,		RESPONCE_MATCH,  (u8 *)SUCCESS_FULLY_SEND, 0, 0, 3, 50000},
+@@ -132,6 +192,32 @@ uartTxArg g_stUartMqttCmd[] =
+ 		{ (u8 *)MQTT_SUBSCRIBE, 			    userModemConfig.topic_name,		RESPONCE_MATCH,  (u8 *)SUCCESS_FULLY_SEND, 0, 0, 3, 50000},
+ 		{ (u8 *)SEND_CMD_TO_SERVER, 			CC_NULL,		     			RESPONCE_MATCH,  (u8 *)START_SEND_RSP, 0, 0, 3, 50000 },
+ };
++uartTxArg g_stUartFtpCmd[] =
++{
++
++		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, NULL, 0 , 2, 4000},
++		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
++		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
++		{(u8 *)SET_NETWORK_TYPE_CMD,  			userModemConfig.connectionType,	RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// SET CONNECTION TYPE GPRS
++		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
++		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
++		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
++
++		/* FTP COMANDS */
++		//{},
++	/*
++	{"AT+FTPCID=1\r\n",VALID_RESPONCE,"ERROR",75000},									/// SET BEARER PROFILE IDENTIFIER
++	{"AT+FTPSERV=ftp.gnu.org\r\n",VALID_RESPONCE,"ERROR",75000},						/// CONFIGURE HTTP SERVER
++	{"AT+FTPPORT=21\r\n",VALID_RESPONCE,"ERROR",75000},								/// CONFIGURE PORT NUMER
++	{"AT+FTPUN = anonymous\r\n",VALID_RESPONCE,"ERROR",75000},						/// CONFIGURE USER NAME
++	{"AT+FTPSSL=1\r\n",VALID_RESPONCE,"ERROR",75000},									// / ADD EXPLICIT FTPS
++	{"AT+FTPTYPE=I\r\n",VALID_RESPONCE,"ERROR",75000},								/// SET THE TYPE OF DATA TO BE TRANSFERRED
++	{"AT+FTPGETNAME=welcome.msg\r\n",VALID_RESPONCE,"ERROR",75000},					/// SET FILE NAME
++	{"AT+FTPGETPATH=/\r\n",VALID_RESPONCE,"ERROR",75000},								/// SET FILE PATH ON SERVER
++	{"AT+FTPGET=1\r\n",VALID_RESPONCE,"ERROR",75000},									/// GET REQUEST TO SERVER
++	{"AT+SAPBR=0,1\r\n",VALID_RESPONCE,"ERROR",7500},									/// CLOSE BEARER
++	*/
++};
+ /***********************************************************************************************************************/
+ /*------------------------------------------------ 	PRIVATE FUNCTION DEFINATION  --------------------------------------*/
+ /***********************************************************************************************************************/
+@@ -313,7 +399,8 @@ void make_mqtt_cmd(u8 *uart_tx_buffer_u8p, u8 *length_u8p)
+ 		if (connectData.MQTTVersion == 4)
+ 		{
+ 			memcpy(uart_tx_buffer_u8p, buffer, *length_u8p);
+-		} else if (connectData.MQTTVersion == 5)
++		}
++		else if (connectData.MQTTVersion == 5)
+ 		{
+ 			/// V5 change version value by 5 and add 6 byte of data(PD) 05 11 00 00 00 00 after keep alive time
+ 			u8 index = 12;
+@@ -333,7 +420,8 @@ void make_mqtt_cmd(u8 *uart_tx_buffer_u8p, u8 *length_u8p)
+ 		if (connectData.MQTTVersion == 4)
+ 		{
+ 			memcpy(uart_tx_buffer_u8p, buffer, *length_u8p);
+-		} else if (connectData.MQTTVersion == 5)
++		}
++		else if (connectData.MQTTVersion == 5)
+ 		{
+ 
+ 			/* V5 pub add 0(PD) at after topic_name so index value will be calculate from topic name length*/
+@@ -348,13 +436,13 @@ void make_mqtt_cmd(u8 *uart_tx_buffer_u8p, u8 *length_u8p)
+ 	// Serialize the SUBSCRIBE packet
+ 	else if(memcmp(g_stUartHttpCmd[g_stUartInfo.uart_tx_command_no].comand_u8p,MQTT_SUBSCRIBE,strlen(MQTT_SUBSCRIBE)) == 0)
+ 	{
+-		s32 len = MQTTSerialize_subscribe(buffer, buffer_len, 0, packet_id, 1, &topicString, &qos);
+-		*length_u8p = len;
++		*length_u8p  = MQTTSerialize_subscribe(buffer, buffer_len, 0, packet_id, 1, &topicString, &qos);
+ 		buffer[*length_u8p++] = 0x1A;
+ 		if (connectData.MQTTVersion == 4)
+ 		{
+ 			memcpy(uart_tx_buffer_u8p, buffer, *length_u8p);
+-		} else if (connectData.MQTTVersion == 5)
++		}
++		else if (connectData.MQTTVersion == 5)
+ 		{
+ 
+ 			/* V5 sub add 0(PD) before topic_name_length so index value is 4 */
+@@ -402,8 +490,6 @@ void uart_send_command(void)
+     	{
+     		make_mqtt_cmd(g_arUartTx_u8,&final_length);
+     	}
+-
+-
+     }
+     //connack_return_codes a;
+     while ((*uart_tx_fp)(&huart2, g_arUartTx_u8, final_length) != HAL_OK)
+@@ -453,22 +539,22 @@ void addNewDataAtPosition(char *src,int sorce_length, int position, char *add_da
+ 	/*src :- hii tanmay
+ 	 * add_data_buf :- hello
+ 	 * position = 5
+-	 * aproach should be in first loop make space for new string at that position so move last elemts in right side
++	 * aproach should be in first loop make space for new string at that position so move last elements in right side
+ 	 * in second loop new string s added with position
+ 	*/
+ 	/* transfer every data and make space for adding of new string*/
+ 	 int j= sorce_length;
+-	   for(u8  i = sorce_length+add_data_size; i >= position-1+add_data_size; i--)
+-	   {
+-		   src[i-1] = src[j-1];
+-		   j--;
+-	   }
+-
+-	   /* add  new string at position */
+-	   for(u8 i = position-1; i <= position-1+(add_data_size-1); i++)
+-	   {
+-		   src[i] = *add_data_buf++;
+-	   }
++	 for(u8  i = sorce_length+add_data_size; i >= position-1+add_data_size; i--)
++	 {
++		 src[i-1] = src[j-1];
++		 j--;
++	 }
++
++	 /* add  new string at position */
++	 for(u8 i = position-1; i <= position-1+(add_data_size-1); i++)
++	 {
++		 src[i] = *add_data_buf++;
++	 }
+ }
+ 
+ void uart_state_machine(void)
+@@ -494,6 +580,10 @@ void uart_state_machine(void)
+                 uart_send_command();
+                 gOperState = WAITING_STATE;
+             }
++            if(g_stUartInfo.uart_tx_command_no > (sizeof(g_stUartHttpCmd) / sizeof(g_stUartHttpCmd[0])))
++            {
++            	//mqtt_tls_connect();
++            }
+             break;
+         }
+ 
+@@ -580,3 +670,198 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+         }
+     }
+ }
++
++//void ta_mbedtls_net_init(mbedtls_net_context *ctx)
++//{
++//    ctx->fd = -1;
++//}
++//
++//void ta_mbedtls_ssl_init(mbedtls_ssl_context *ssl)
++//{
++//    memset(ssl, 0, sizeof(mbedtls_ssl_context));
++//}
++//void ta_mbedtls_ssl_config_init(mbedtls_ssl_config *conf)
++//{
++//    memset(conf, 0, sizeof(mbedtls_ssl_config));
++//}
++//void ta_mbedtls_ctr_drbg_init( mbedtls_ctr_drbg_context *ctx )
++//{
++//    memset( ctx, 0, sizeof(mbedtls_ctr_drbg_context) );
++//}
++//void ta_mbedtls_entropy_init(mbedtls_entropy_context *ctx)
++//{
++//    mbedtls_platform_zeroize(ctx, sizeof(mbedtls_entropy_context));
++//
++//    ctx->source_count = 0;
++//
++//#if defined(MBEDTLS_ENTROPY_NV_SEED)
++//    ctx->nv_seed_file = NULL;
++//#endif
++//
++//#if defined(MBEDTLS_THREADING_C)
++//    mbedtls_mutex_init(&ctx->mutex);
++//#endif
++//
++//#if defined(MBEDTLS_HAVEGE_C)
++//    mbedtls_havege_init(&ctx->havege_data);
++//#endif
++//}
++
++//void mbedtls_ctr_drbg_update(mbedtls_ctr_drbg_context *ctx,
++//                             const unsigned char data[MBEDTLS_CTR_DRBG_SEEDLEN])
++//{
++//    unsigned char tmp[MBEDTLS_CTR_DRBG_SEEDLEN];
++//
++//    mbedtls_aes_context aes_ctx;
++//    mbedtls_aes_init(&aes_ctx);
++//
++//    mbedtls_aes_setkey_enc(&aes_ctx, ctx->key, MBEDTLS_CTR_DRBG_KEYBITS);
++//    mbedtls_ctr_drbg_update_internal(ctx, data, tmp);
++//
++//    mbedtls_aes_setkey_enc(&aes_ctx, tmp, MBEDTLS_CTR_DRBG_KEYBITS);
++//    mbedtls_ctr_drbg_update_internal(ctx, data, tmp);
++//
++//    memcpy(ctx->key, tmp, MBEDTLS_CTR_DRBG_KEYSIZE);
++//    mbedtls_aes_free(&aes_ctx);
++//    mbedtls_platform_zeroize(tmp, sizeof(tmp));
++//}
++//
++//static void mbedtls_ctr_drbg_update_internal(mbedtls_ctr_drbg_context *ctx,
++//                                             const unsigned char data[MBEDTLS_CTR_DRBG_SEEDLEN],
++//                                             unsigned char tmp[MBEDTLS_CTR_DRBG_SEEDLEN])
++//{
++//    int i;
++//    unsigned char add_input[MBEDTLS_CTR_DRBG_SEEDLEN];
++//
++//    memcpy(add_input, data, MBEDTLS_CTR_DRBG_SEEDLEN);
++//
++//    for (i = 0; i < MBEDTLS_CTR_DRBG_SEEDLEN; i++)
++//    {
++//        add_input[i] ^= ctx->counter[i % 16];
++//    }
++//
++//    mbedtls_aes_crypt_ecb(&ctx->aes_ctx, MBEDTLS_AES_ENCRYPT, add_input, tmp);
++//
++//    memcpy(ctx->counter, tmp, MBEDTLS_CTR_DRBG_BLOCKSIZE);
++//
++//    for (i = 0; i < MBEDTLS_CTR_DRBG_BLOCKSIZE; i++)
++//    {
++//        ctx->counter[i]++;
++//        if (ctx->counter[i] != 0)
++//            break;
++//    }
++//
++//    memcpy(ctx->counter + MBEDTLS_CTR_DRBG_BLOCKSIZE, add_input + MBEDTLS_CTR_DRBG_BLOCKSIZE,
++//           MBEDTLS_CTR_DRBG_BLOCKSIZE);
++//}
++//int ta_mbedtls_ctr_drbg_seed(mbedtls_ctr_drbg_context *ctx,
++//                          int (*f_entropy)(void *, unsigned char *, size_t),
++//                          void *p_entropy,
++//                          const unsigned char *custom,
++//                          size_t len)
++//{
++////    int ret;
++////    unsigned char key[MBEDTLS_CTR_DRBG_KEYSIZE];
++////    unsigned char nonce[MBEDTLS_CTR_DRBG_KEYSIZE];
++////
++////    mbedtls_ctr_drbg_init(ctx);
++////
++////    if (ctx->entropy_len == 0)
++////    {
++////        ctx->entropy_len = MBEDTLS_CTR_DRBG_ENTROPY_LEN;
++////    }
++////
++////    if ((ret = f_entropy(p_entropy, key, MBEDTLS_CTR_DRBG_KEYSIZE)) != 0)
++////    {
++////        return (ret);
++////    }
++////
++////    if ((ret = f_entropy(p_entropy, nonce, MBEDTLS_CTR_DRBG_KEYSIZE)) != 0)
++////    {
++////        return (ret);
++////    }
++////
++////    ctx->f_entropy = f_entropy;
++////    ctx->p_entropy = p_entropy;
++////
++////    if ((ret = mbedtls_ctr_drbg_update(ctx, key, nonce)) != 0)
++////    {
++////        return (ret);
++////    }
++////
++////    if (custom != NULL && len != 0)
++////    {
++////        if ((ret = mbedtls_ctr_drbg_update(ctx, custom, len)) != 0)
++////        {
++////            return (ret);
++////        }
++////    }
++//
++//    return (0);
++//}
++
++
++
++void mqtt_tls_connect()
++{
++    int ret;
++    mbedtls_net_context server_fd;
++    mbedtls_ssl_context ssl;
++    mbedtls_ssl_config conf;
++    mbedtls_entropy_context entropy;
++    mbedtls_ctr_drbg_context ctr_drbg;
++    mbedtls_x509_crt cacert;
++
++    const char *pers = "mqttx_9a2942b6";
++    const char *server_name = "broker.emqx.io";
++    const char *server_port = "8883";
++    const char *ca_cert_path = "C:/Users/tanmay.khalas/Downloads/broker.emqx.io-ca";
++
++//    mbedtls_ssl_set_bio(ssl, p_bio, f_send, f_recv, f_recv_timeout);
++    mbedtls_net_init(&server_fd);
++//        mbedtls_net_init(&server_fd);
++//        mbedtls_ssl_init(&ssl);
++//        mbedtls_ssl_config_init(&conf);
++//        mbedtls_ctr_drbg_init(&ctr_drbg);
++//        mbedtls_entropy_init(&entropy);
++//        mbedtls_x509_crt_init(&cacert);
++//
++//        if ((ret = mbedtls_ctr_drbg_seed(&ctr_drbg, mbedtls_entropy_func, &entropy,
++//                                             (const unsigned char *)pers,
++//                                             strlen(pers))) != 0) {
++//                printf("mbedtls_ctr_drbg_seed failed: %d\n", ret);
++//               // return;
++//            }
++//
++//            if ((ret = mbedtls_x509_crt_parse_file(&cacert, ca_cert_path)) != 0) {
++//                printf("mbedtls_x509_crt_parse_file failed: %d\n", ret);
++//             //   return;
++//            }
++//
++//            // Establish a TCP connection using GSM module
++//            // Implement gsm_module_connect to start a TCP connection
++//          //  ret = gsm_module_connect(server_name, server_port);
++//            if (ret != 0) {
++//                printf("gsm_module_connect failed: %d\n", ret);
++//              //  return;
++//            }
++//
++//            if ((ret = mbedtls_ssl_config_defaults(&conf,
++//                                                   MBEDTLS_SSL_IS_CLIENT,
++//                                                   MBEDTLS_SSL_TRANSPORT_STREAM,
++//                                                   MBEDTLS_SSL_PRESET_DEFAULT)) != 0) {
++//                printf("mbedtls_ssl_config_defaults failed: %d\n", ret);
++//               // return;
++//            }
++//
++//            mbedtls_ssl_conf_authmode(&conf, MBEDTLS_SSL_VERIFY_REQUIRED);
++//            mbedtls_ssl_conf_ca_chain(&conf, &cacert, NULL);
++//            mbedtls_ssl_conf_rng(&conf, mbedtls_ctr_drbg_random, &ctr_drbg);
++//
++//            if ((ret = mbedtls_ssl_setup(&ssl, &conf)) != 0) {
++//                printf("mbedtls_ssl_setup failed: %d\n", ret);
++//              //  return;
++//            }
++//
++//            mbedtls_ssl_set_hostname(&ssl, server_name);
++}

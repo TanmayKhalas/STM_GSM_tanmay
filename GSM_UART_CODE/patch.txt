@@ -1,0 +1,1642 @@
+diff --git a/.cproject b/.cproject
+index 2277c5f..e0695e5 100644
+--- a/.cproject
++++ b/.cproject
+@@ -21,7 +21,7 @@
+ 							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.539110091" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid" useByScannerDiscovery="false" value="0" valueType="string"/>
+ 							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.18412704" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid" useByScannerDiscovery="false" value="0" valueType="string"/>
+ 							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.1341763281" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board" useByScannerDiscovery="false" value="NUCLEO-F207ZG" valueType="string"/>
+-							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.1556352818" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || Debug || true || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || NUCLEO-F207ZG || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F2xx/Include | ../Drivers/CMSIS/Include ||  ||  || USE_HAL_DRIVER | STM32F207xx ||  || Drivers | Core/Startup | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F207ZGTX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  || " valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.1556352818" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || Debug || true || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || NUCLEO-F207ZG || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F2xx/Include | ../Drivers/CMSIS/Include | ../MBEDTLS/App | ../Middlewares/Third_Party/mbedTLS/include/mbedtls | ../Middlewares/Third_Party/mbedTLS/include ||  ||  || USE_HAL_DRIVER | STM32F207xx | MBEDTLS_CONFIG_FILE=&lt;mbedtls_config.h&gt; ||  || Drivers | Core/Startup | MBEDTLS | Middlewares | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F207ZGTX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  || " valueType="string"/>
+ 							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.2057345287" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock" useByScannerDiscovery="false" value="120" valueType="string"/>
+ 							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform.1354054825" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
+ 							<builder buildPath="${workspace_loc:/GSM_UART_CODE}/Debug" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder.2012826180" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder"/>
+@@ -41,16 +41,20 @@
+ 									<listOptionValue builtIn="false" value="STM32F207xx"/>
+ 									<listOptionValue builtIn="false" value="ENABLE_HTTP1"/>
+ 									<listOptionValue builtIn="false" value="ENABLE_MQTT"/>
++									<listOptionValue builtIn="false" value="MBEDTLS_CONFIG_FILE=&lt;mbedtls_config.h&gt;"/>
+ 								</option>
+ 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.1570160859" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
+ 									<listOptionValue builtIn="false" value="../Core/Inc"/>
++									<listOptionValue builtIn="false" value="../embededTLS/mbedtls/include"/>
+ 									<listOptionValue builtIn="false" value="../Drivers/STM32F2xx_HAL_Driver/Inc"/>
+ 									<listOptionValue builtIn="false" value="../Drivers/STM32F2xx_HAL_Driver/Inc/Legacy"/>
+ 									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F2xx/Include"/>
+ 									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
+-									<listOptionValue builtIn="false" value="../Middlewares/Third_Party/paho.mqtt.embedded-c/MQTTPacket/src"/>
+-									<listOptionValue builtIn="false" value="../Middlewares/Third_Party/paho.mqtt.embedded-c/MQTTClient/src"/>
+-									<listOptionValue builtIn="false" value=""/>
++									<listOptionValue builtIn="false" value="../PohoMiddlewares/Third_Party/paho.mqtt.embedded-c/MQTTClient/src"/>
++									<listOptionValue builtIn="false" value="../PohoMiddlewares/Third_Party/paho.mqtt.embedded-c/MQTTPacket/src"/>
++									<listOptionValue builtIn="false" value="../MBEDTLS/App"/>
++									<listOptionValue builtIn="false" value="../Middlewares/Third_Party/mbedTLS/include/mbedtls"/>
++									<listOptionValue builtIn="false" value="../Middlewares/Third_Party/mbedTLS/include"/>
+ 								</option>
+ 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.undefinedsymbols.1536777848" name="Undefine symbols (-U)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.undefinedsymbols" useByScannerDiscovery="false" valueType="undefDefinedSymbols"/>
+ 								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1837214588" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
+@@ -61,6 +65,9 @@
+ 							</tool>
+ 							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.1363065442" name="MCU GCC Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker">
+ 								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script.100944674" name="Linker Script (-T)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.script" value="${workspace_loc:/${ProjName}/STM32F207ZGTX_FLASH.ld}" valueType="string"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.libraries.1679692983" name="Libraries (-l)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.libraries" valueType="libs"/>
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="true" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.directories.754296779" name="Library search path (-L)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.directories" valueType="libPaths"/>
++								<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.uselinkergroup.1554316501" name="Place libraries in a linker group (-Wl,--start-group $(LIBS) -Wl,--end-group)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.option.uselinkergroup" value="false" valueType="boolean"/>
+ 								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input.1800186567" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.input">
+ 									<additionalInput kind="additionalinputdependency" paths="$(USER_OBJS)"/>
+ 									<additionalInput kind="additionalinput" paths="$(LIBS)"/>
+@@ -77,6 +84,29 @@
+ 							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.1479032704" name="MCU Output Converter Motorola S-rec with symbols" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec"/>
+ 						</toolChain>
+ 					</folderInfo>
++					<folderInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.245711935.1165126979" name="/" resourcePath="PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTClient/samples">
++						<toolChain id="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug.1018955188" name="MCU ARM GCC" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug" unusedChildren="">
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu.1349002955.378065134" name="MCU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_mcu.1349002955"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.539110091.2108548198" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.539110091"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.18412704.746468441" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.18412704"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.1341763281.630994019" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.1341763281"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.1556352818.788111852" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.1556352818"/>
++							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.2057345287.1535656823" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock.2057345287"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.243252937" name="MCU GCC Assembler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.assembler.647969669"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.986532189" name="MCU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1382739364"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1694789922" name="MCU G++ Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1294972987"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.57390657" name="MCU GCC Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.linker.1363065442"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker.488480022" name="MCU G++ Linker" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.linker.1003807065"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver.267904441" name="MCU GCC Archiver" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.archiver.66624041"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size.1066976736" name="MCU Size" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.size.1136416303"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile.1985249106" name="MCU Output Converter list file" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objdump.listfile.65369945"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex.1356439495" name="MCU Output Converter Hex" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.hex.1424268372"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary.224759081" name="MCU Output Converter Binary" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.binary.1692879068"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog.629386106" name="MCU Output Converter Verilog" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.verilog.470848512"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec.1379604060" name="MCU Output Converter Motorola S-rec" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.srec.1142273166"/>
++							<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.2087145278" name="MCU Output Converter Motorola S-rec with symbols" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.objcopy.symbolsrec.1479032704"/>
++						</toolChain>
++					</folderInfo>
+ 					<folderInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.245711935.638502500" name="/" resourcePath="Core">
+ 						<toolChain id="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug.2044694460" name="MCU ARM GCC" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.exe.debug" unusedChildren="">
+ 							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
+@@ -108,6 +138,9 @@
+ 					<sourceEntries>
+ 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
+ 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MBEDTLS"/>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Middlewares"/>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="PohoMiddleware"/>
+ 					</sourceEntries>
+ 				</configuration>
+ 			</storageModule>
+@@ -133,7 +166,7 @@
+ 							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid.514305929" name="CPU" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_cpuid" useByScannerDiscovery="false" value="0" valueType="string"/>
+ 							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid.505486204" name="Core" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_coreid" useByScannerDiscovery="false" value="0" valueType="string"/>
+ 							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board.1302661847" name="Board" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.target_board" useByScannerDiscovery="false" value="NUCLEO-F207ZG" valueType="string"/>
+-							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.1446124588" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || Release || false || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || NUCLEO-F207ZG || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F2xx/Include | ../Drivers/CMSIS/Include ||  ||  || USE_HAL_DRIVER | STM32F207xx ||  || Drivers | Core/Startup | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F207ZGTX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  || " valueType="string"/>
++							<option id="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults.1446124588" name="Defaults" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.option.defaults" useByScannerDiscovery="false" value="com.st.stm32cube.ide.common.services.build.inputs.revA.1.0.6 || Release || false || Executable || com.st.stm32cube.ide.mcu.gnu.managedbuild.option.toolchain.value.workspace || NUCLEO-F207ZG || 0 || 0 || arm-none-eabi- || ${gnu_tools_for_stm32_compiler_path} || ../Core/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc | ../Drivers/STM32F2xx_HAL_Driver/Inc/Legacy | ../Drivers/CMSIS/Device/ST/STM32F2xx/Include | ../Drivers/CMSIS/Include | ../MBEDTLS/App | ../Middlewares/Third_Party/mbedTLS/include/mbedtls | ../Middlewares/Third_Party/mbedTLS/include ||  ||  || USE_HAL_DRIVER | STM32F207xx | MBEDTLS_CONFIG_FILE=&lt;mbedtls_config.h&gt; ||  || Drivers | Core/Startup | MBEDTLS | Middlewares | Core ||  ||  || ${workspace_loc:/${ProjName}/STM32F207ZGTX_FLASH.ld} || true || NonSecure ||  || secure_nsclib.o ||  || None ||  ||  || " valueType="string"/>
+ 							<option id="com.st.stm32cube.ide.mcu.debug.option.cpuclock.2015624337" name="Cpu clock frequence" superClass="com.st.stm32cube.ide.mcu.debug.option.cpuclock" useByScannerDiscovery="false" value="120" valueType="string"/>
+ 							<targetPlatform archList="all" binaryParser="org.eclipse.cdt.core.ELF" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform.166074160" isAbstract="false" osList="all" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.targetplatform"/>
+ 							<builder buildPath="${workspace_loc:/GSM_UART_CODE}/Release" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder.221596429" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.builder"/>
+@@ -147,6 +180,7 @@
+ 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols.1684017813" name="Define symbols (-D)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.definedsymbols" useByScannerDiscovery="false" valueType="definedSymbols">
+ 									<listOptionValue builtIn="false" value="USE_HAL_DRIVER"/>
+ 									<listOptionValue builtIn="false" value="STM32F207xx"/>
++									<listOptionValue builtIn="false" value="MBEDTLS_CONFIG_FILE=&lt;mbedtls_config.h&gt;"/>
+ 								</option>
+ 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths.84778428" name="Include paths (-I)" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.option.includepaths" useByScannerDiscovery="false" valueType="includePath">
+ 									<listOptionValue builtIn="false" value="../Core/Inc"/>
+@@ -154,6 +188,9 @@
+ 									<listOptionValue builtIn="false" value="../Drivers/STM32F2xx_HAL_Driver/Inc/Legacy"/>
+ 									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F2xx/Include"/>
+ 									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
++									<listOptionValue builtIn="false" value="../MBEDTLS/App"/>
++									<listOptionValue builtIn="false" value="../Middlewares/Third_Party/mbedTLS/include/mbedtls"/>
++									<listOptionValue builtIn="false" value="../Middlewares/Third_Party/mbedTLS/include"/>
+ 								</option>
+ 								<inputType id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.638852539" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c"/>
+ 							</tool>
+@@ -180,7 +217,9 @@
+ 						</toolChain>
+ 					</folderInfo>
+ 					<sourceEntries>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="MBEDTLS"/>
+ 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
++						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Middlewares"/>
+ 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
+ 					</sourceEntries>
+ 				</configuration>
+diff --git a/.mxproject b/.mxproject
+index 43ce213..9b22136 100644
+--- a/.mxproject
++++ b/.mxproject
+@@ -1,25 +1,32 @@
+ [PreviousLibFiles]
+-LibFiles=Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_def.h;Drivers\STM32F2xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_bus.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_system.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_utils.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_uart.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_usart.h;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_cortex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_gpio.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_exti.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_uart.c;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_def.h;Drivers\STM32F2xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_bus.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_system.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_utils.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_uart.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_usart.h;Drivers\CMSIS\Device\ST\STM32F2xx\Include\stm32f207xx.h;Drivers\CMSIS\Device\ST\STM32F2xx\Include\stm32f2xx.h;Drivers\CMSIS\Device\ST\STM32F2xx\Include\system_stm32f2xx.h;Drivers\CMSIS\Device\ST\STM32F2xx\Source\Templates\system_stm32f2xx.c;Drivers\CMSIS\Include\cmsis_armcc.h;Drivers\CMSIS\Include\cmsis_armclang.h;Drivers\CMSIS\Include\cmsis_compiler.h;Drivers\CMSIS\Include\cmsis_gcc.h;Drivers\CMSIS\Include\cmsis_iccarm.h;Drivers\CMSIS\Include\cmsis_version.h;Drivers\CMSIS\Include\core_armv8mbl.h;Drivers\CMSIS\Include\core_armv8mml.h;Drivers\CMSIS\Include\core_cm0.h;Drivers\CMSIS\Include\core_cm0plus.h;Drivers\CMSIS\Include\core_cm1.h;Drivers\CMSIS\Include\core_cm23.h;Drivers\CMSIS\Include\core_cm3.h;Drivers\CMSIS\Include\core_cm33.h;Drivers\CMSIS\Include\core_cm4.h;Drivers\CMSIS\Include\core_cm7.h;Drivers\CMSIS\Include\core_sc000.h;Drivers\CMSIS\Include\core_sc300.h;Drivers\CMSIS\Include\mpu_armv7.h;Drivers\CMSIS\Include\mpu_armv8.h;Drivers\CMSIS\Include\tz_context.h;
++LibFiles=Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_def.h;Drivers\STM32F2xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_bus.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_system.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_utils.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rng.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_rng.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_uart.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_usart.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\aes.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\aesni.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\arc4.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\aria.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\asn1.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\asn1write.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\base64.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\bignum.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\blowfish.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\bn_mul.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\camellia.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ccm.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\certs.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\chacha20.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\chachapoly.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\cipher.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\check_config.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\cipher_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\cmac.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\compat-1.3.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\config.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ctr_drbg.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\debug.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\des.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\dhm.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecdh.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecdsa.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecjpake.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecp.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecp_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\entropy.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\entropy_poll.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\error.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\gcm.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\havege.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\hkdf.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\hmac_drbg.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md2.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md4.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md5.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\memory_buffer_alloc.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\net.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\net_sockets.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\nist_kw.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\oid.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\padlock.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pem.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pk.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pkcs11.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pkcs12.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pkcs5.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pk_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\platform.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\platform_time.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\platform_util.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\poly1305.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ripemd160.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\rsa.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\rsa_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\sha1.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\sha256.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\sha512.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_cache.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_ciphersuites.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_cookie.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_ticket.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\threading.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\timing.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\version.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509_crl.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509_crt.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509_csr.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\xtea.h;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_cortex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_gpio.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_exti.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rng.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_uart.c;Middlewares\Third_Party\mbedTLS\library\cipher_wrap.c;Middlewares\Third_Party\mbedTLS\library\dhm.c;Middlewares\Third_Party\mbedTLS\library\ecp_curves.c;Middlewares\Third_Party\mbedTLS\library\entropy_poll.c;Middlewares\Third_Party\mbedTLS\library\md_wrap.c;Middlewares\Third_Party\mbedTLS\library\memory_buffer_alloc.c;Middlewares\Third_Party\mbedTLS\library\pem.c;Middlewares\Third_Party\mbedTLS\library\pk_wrap.c;Middlewares\Third_Party\mbedTLS\library\platform_util.c;Middlewares\Third_Party\mbedTLS\library\rsa_internal.c;Middlewares\Third_Party\mbedTLS\library\ssl_ciphersuites.c;Middlewares\Third_Party\mbedTLS\library\version_features.c;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_def.h;Drivers\STM32F2xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rcc_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_bus.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_rcc.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_system.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_utils.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_cortex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_flash_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_pwr_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_pwr.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_gpio_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_gpio.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_dma_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_dma.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_exti.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_rng.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_rng.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_tim_ex.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_tim.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_hal_uart.h;Drivers\STM32F2xx_HAL_Driver\Inc\stm32f2xx_ll_usart.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\aes.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\aesni.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\arc4.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\aria.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\asn1.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\asn1write.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\base64.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\bignum.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\blowfish.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\bn_mul.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\camellia.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ccm.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\certs.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\chacha20.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\chachapoly.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\cipher.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\check_config.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\cipher_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\cmac.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\compat-1.3.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\config.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ctr_drbg.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\debug.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\des.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\dhm.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecdh.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecdsa.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecjpake.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecp.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ecp_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\entropy.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\entropy_poll.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\error.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\gcm.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\havege.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\hkdf.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\hmac_drbg.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md2.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md4.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\md5.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\memory_buffer_alloc.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\net.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\net_sockets.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\nist_kw.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\oid.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\padlock.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pem.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pk.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pkcs11.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pkcs12.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pkcs5.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\pk_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\platform.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\platform_time.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\platform_util.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\poly1305.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ripemd160.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\rsa.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\rsa_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\sha1.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\sha256.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\sha512.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_cache.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_ciphersuites.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_cookie.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_internal.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl_ticket.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\threading.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\timing.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\version.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509_crl.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509_crt.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\x509_csr.h;Middlewares\Third_Party\mbedTLS\include\mbedtls\xtea.h;Drivers\CMSIS\Device\ST\STM32F2xx\Include\stm32f207xx.h;Drivers\CMSIS\Device\ST\STM32F2xx\Include\stm32f2xx.h;Drivers\CMSIS\Device\ST\STM32F2xx\Include\system_stm32f2xx.h;Drivers\CMSIS\Device\ST\STM32F2xx\Source\Templates\system_stm32f2xx.c;Middlewares\Third_Party\mbedTLS\include\CMakeLists.txt;Middlewares\Third_Party\mbedTLS\include\aes.h;Middlewares\Third_Party\mbedTLS\include\aesni.h;Middlewares\Third_Party\mbedTLS\include\arc4.h;Middlewares\Third_Party\mbedTLS\include\aria.h;Middlewares\Third_Party\mbedTLS\include\asn1.h;Middlewares\Third_Party\mbedTLS\include\asn1write.h;Middlewares\Third_Party\mbedTLS\include\base64.h;Middlewares\Third_Party\mbedTLS\include\bignum.h;Middlewares\Third_Party\mbedTLS\include\blowfish.h;Middlewares\Third_Party\mbedTLS\include\bn_mul.h;Middlewares\Third_Party\mbedTLS\include\camellia.h;Middlewares\Third_Party\mbedTLS\include\ccm.h;Middlewares\Third_Party\mbedTLS\include\certs.h;Middlewares\Third_Party\mbedTLS\include\chacha20.h;Middlewares\Third_Party\mbedTLS\include\chachapoly.h;Middlewares\Third_Party\mbedTLS\include\check_config.h;Middlewares\Third_Party\mbedTLS\include\cipher.h;Middlewares\Third_Party\mbedTLS\include\cipher_internal.h;Middlewares\Third_Party\mbedTLS\include\cmac.h;Middlewares\Third_Party\mbedTLS\include\compat-1.3.h;Middlewares\Third_Party\mbedTLS\include\config.h;Middlewares\Third_Party\mbedTLS\include\ctr_drbg.h;Middlewares\Third_Party\mbedTLS\include\debug.h;Middlewares\Third_Party\mbedTLS\include\des.h;Middlewares\Third_Party\mbedTLS\include\dhm.h;Middlewares\Third_Party\mbedTLS\include\ecdh.h;Middlewares\Third_Party\mbedTLS\include\ecdsa.h;Middlewares\Third_Party\mbedTLS\include\ecjpake.h;Middlewares\Third_Party\mbedTLS\include\ecp.h;Middlewares\Third_Party\mbedTLS\include\ecp_internal.h;Middlewares\Third_Party\mbedTLS\include\entropy.h;Middlewares\Third_Party\mbedTLS\include\entropy_poll.h;Middlewares\Third_Party\mbedTLS\include\error.h;Middlewares\Third_Party\mbedTLS\include\gcm.h;Middlewares\Third_Party\mbedTLS\include\havege.h;Middlewares\Third_Party\mbedTLS\include\hkdf.h;Middlewares\Third_Party\mbedTLS\include\hmac_drbg.h;Middlewares\Third_Party\mbedTLS\include\md.h;Middlewares\Third_Party\mbedTLS\include\md2.h;Middlewares\Third_Party\mbedTLS\include\md4.h;Middlewares\Third_Party\mbedTLS\include\md5.h;Middlewares\Third_Party\mbedTLS\include\md_internal.h;Middlewares\Third_Party\mbedTLS\include\memory_buffer_alloc.h;Middlewares\Third_Party\mbedTLS\include\net.h;Middlewares\Third_Party\mbedTLS\include\net_sockets.h;Middlewares\Third_Party\mbedTLS\include\nist_kw.h;Middlewares\Third_Party\mbedTLS\include\oid.h;Middlewares\Third_Party\mbedTLS\include\padlock.h;Middlewares\Third_Party\mbedTLS\include\pem.h;Middlewares\Third_Party\mbedTLS\include\pk.h;Middlewares\Third_Party\mbedTLS\include\pkcs11.h;Middlewares\Third_Party\mbedTLS\include\pkcs12.h;Middlewares\Third_Party\mbedTLS\include\pkcs5.h;Middlewares\Third_Party\mbedTLS\include\pk_internal.h;Middlewares\Third_Party\mbedTLS\include\platform.h;Middlewares\Third_Party\mbedTLS\include\platform_time.h;Middlewares\Third_Party\mbedTLS\include\platform_util.h;Middlewares\Third_Party\mbedTLS\include\poly1305.h;Middlewares\Third_Party\mbedTLS\include\ripemd160.h;Middlewares\Third_Party\mbedTLS\include\rsa.h;Middlewares\Third_Party\mbedTLS\include\rsa_internal.h;Middlewares\Third_Party\mbedTLS\include\sha1.h;Middlewares\Third_Party\mbedTLS\include\sha256.h;Middlewares\Third_Party\mbedTLS\include\sha512.h;Middlewares\Third_Party\mbedTLS\include\ssl.h;Middlewares\Third_Party\mbedTLS\include\ssl_cache.h;Middlewares\Third_Party\mbedTLS\include\ssl_ciphersuites.h;Middlewares\Third_Party\mbedTLS\include\ssl_cookie.h;Middlewares\Third_Party\mbedTLS\include\ssl_internal.h;Middlewares\Third_Party\mbedTLS\include\ssl_ticket.h;Middlewares\Third_Party\mbedTLS\include\threading.h;Middlewares\Third_Party\mbedTLS\include\timing.h;Middlewares\Third_Party\mbedTLS\include\version.h;Middlewares\Third_Party\mbedTLS\include\x509.h;Middlewares\Third_Party\mbedTLS\include\x509_crl.h;Middlewares\Third_Party\mbedTLS\include\x509_crt.h;Middlewares\Third_Party\mbedTLS\include\x509_csr.h;Middlewares\Third_Party\mbedTLS\include\xtea.h;Middlewares\Third_Party\mbedTLS\include\CMakeLists.txt;Middlewares\Third_Party\mbedTLS\include\aes.h;Middlewares\Third_Party\mbedTLS\include\aesni.h;Middlewares\Third_Party\mbedTLS\include\arc4.h;Middlewares\Third_Party\mbedTLS\include\aria.h;Middlewares\Third_Party\mbedTLS\include\asn1.h;Middlewares\Third_Party\mbedTLS\include\asn1write.h;Middlewares\Third_Party\mbedTLS\include\base64.h;Middlewares\Third_Party\mbedTLS\include\bignum.h;Middlewares\Third_Party\mbedTLS\include\blowfish.h;Middlewares\Third_Party\mbedTLS\include\bn_mul.h;Middlewares\Third_Party\mbedTLS\include\camellia.h;Middlewares\Third_Party\mbedTLS\include\ccm.h;Middlewares\Third_Party\mbedTLS\include\certs.h;Middlewares\Third_Party\mbedTLS\include\chacha20.h;Middlewares\Third_Party\mbedTLS\include\chachapoly.h;Middlewares\Third_Party\mbedTLS\include\check_config.h;Middlewares\Third_Party\mbedTLS\include\cipher.h;Middlewares\Third_Party\mbedTLS\include\cipher_internal.h;Middlewares\Third_Party\mbedTLS\include\cmac.h;Middlewares\Third_Party\mbedTLS\include\compat-1.3.h;Middlewares\Third_Party\mbedTLS\include\config.h;Middlewares\Third_Party\mbedTLS\include\ctr_drbg.h;Middlewares\Third_Party\mbedTLS\include\debug.h;Middlewares\Third_Party\mbedTLS\include\des.h;Middlewares\Third_Party\mbedTLS\include\dhm.h;Middlewares\Third_Party\mbedTLS\include\ecdh.h;Middlewares\Third_Party\mbedTLS\include\ecdsa.h;Middlewares\Third_Party\mbedTLS\include\ecjpake.h;Middlewares\Third_Party\mbedTLS\include\ecp.h;Middlewares\Third_Party\mbedTLS\include\ecp_internal.h;Middlewares\Third_Party\mbedTLS\include\entropy.h;Middlewares\Third_Party\mbedTLS\include\entropy_poll.h;Middlewares\Third_Party\mbedTLS\include\error.h;Middlewares\Third_Party\mbedTLS\include\gcm.h;Middlewares\Third_Party\mbedTLS\include\havege.h;Middlewares\Third_Party\mbedTLS\include\hkdf.h;Middlewares\Third_Party\mbedTLS\include\hmac_drbg.h;Middlewares\Third_Party\mbedTLS\include\md.h;Middlewares\Third_Party\mbedTLS\include\md2.h;Middlewares\Third_Party\mbedTLS\include\md4.h;Middlewares\Third_Party\mbedTLS\include\md5.h;Middlewares\Third_Party\mbedTLS\include\md_internal.h;Middlewares\Third_Party\mbedTLS\include\memory_buffer_alloc.h;Middlewares\Third_Party\mbedTLS\include\net.h;Middlewares\Third_Party\mbedTLS\include\net_sockets.h;Middlewares\Third_Party\mbedTLS\include\nist_kw.h;Middlewares\Third_Party\mbedTLS\include\oid.h;Middlewares\Third_Party\mbedTLS\include\padlock.h;Middlewares\Third_Party\mbedTLS\include\pem.h;Middlewares\Third_Party\mbedTLS\include\pk.h;Middlewares\Third_Party\mbedTLS\include\pkcs11.h;Middlewares\Third_Party\mbedTLS\include\pkcs12.h;Middlewares\Third_Party\mbedTLS\include\pkcs5.h;Middlewares\Third_Party\mbedTLS\include\pk_internal.h;Middlewares\Third_Party\mbedTLS\include\platform.h;Middlewares\Third_Party\mbedTLS\include\platform_time.h;Middlewares\Third_Party\mbedTLS\include\platform_util.h;Middlewares\Third_Party\mbedTLS\include\poly1305.h;Middlewares\Third_Party\mbedTLS\include\ripemd160.h;Middlewares\Third_Party\mbedTLS\include\rsa.h;Middlewares\Third_Party\mbedTLS\include\rsa_internal.h;Middlewares\Third_Party\mbedTLS\include\sha1.h;Middlewares\Third_Party\mbedTLS\include\sha256.h;Middlewares\Third_Party\mbedTLS\include\sha512.h;Middlewares\Third_Party\mbedTLS\include\ssl.h;Middlewares\Third_Party\mbedTLS\include\ssl_cache.h;Middlewares\Third_Party\mbedTLS\include\ssl_ciphersuites.h;Middlewares\Third_Party\mbedTLS\include\ssl_cookie.h;Middlewares\Third_Party\mbedTLS\include\ssl_internal.h;Middlewares\Third_Party\mbedTLS\include\ssl_ticket.h;Middlewares\Third_Party\mbedTLS\include\threading.h;Middlewares\Third_Party\mbedTLS\include\timing.h;Middlewares\Third_Party\mbedTLS\include\version.h;Middlewares\Third_Party\mbedTLS\include\x509.h;Middlewares\Third_Party\mbedTLS\include\x509_crl.h;Middlewares\Third_Party\mbedTLS\include\x509_crt.h;Middlewares\Third_Party\mbedTLS\include\x509_csr.h;Middlewares\Third_Party\mbedTLS\include\xtea.h;Drivers\CMSIS\Include\cmsis_armcc.h;Drivers\CMSIS\Include\cmsis_armclang.h;Drivers\CMSIS\Include\cmsis_compiler.h;Drivers\CMSIS\Include\cmsis_gcc.h;Drivers\CMSIS\Include\cmsis_iccarm.h;Drivers\CMSIS\Include\cmsis_version.h;Drivers\CMSIS\Include\core_armv8mbl.h;Drivers\CMSIS\Include\core_armv8mml.h;Drivers\CMSIS\Include\core_cm0.h;Drivers\CMSIS\Include\core_cm0plus.h;Drivers\CMSIS\Include\core_cm1.h;Drivers\CMSIS\Include\core_cm23.h;Drivers\CMSIS\Include\core_cm3.h;Drivers\CMSIS\Include\core_cm33.h;Drivers\CMSIS\Include\core_cm4.h;Drivers\CMSIS\Include\core_cm7.h;Drivers\CMSIS\Include\core_sc000.h;Drivers\CMSIS\Include\core_sc300.h;Drivers\CMSIS\Include\mpu_armv7.h;Drivers\CMSIS\Include\mpu_armv8.h;Drivers\CMSIS\Include\tz_context.h;
+ 
+ [PreviousUsedCubeIDEFiles]
+-SourceFiles=Core\Src\main.c;Core\Src\stm32f2xx_it.c;Core\Src\stm32f2xx_hal_msp.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_cortex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_gpio.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_exti.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_uart.c;Drivers\CMSIS\Device\ST\STM32F2xx\Source\Templates\system_stm32f2xx.c;Core\Src\system_stm32f2xx.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_cortex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_gpio.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_exti.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_uart.c;Drivers\CMSIS\Device\ST\STM32F2xx\Source\Templates\system_stm32f2xx.c;Core\Src\system_stm32f2xx.c;;;
+-HeaderPath=Drivers\STM32F2xx_HAL_Driver\Inc;Drivers\STM32F2xx_HAL_Driver\Inc\Legacy;Drivers\CMSIS\Device\ST\STM32F2xx\Include;Drivers\CMSIS\Include;Core\Inc;
+-CDefines=USE_HAL_DRIVER;STM32F207xx;USE_HAL_DRIVER;USE_HAL_DRIVER;
++SourceFiles=Core\Src\main.c;MBEDTLS\App\mbedtls.c;MBEDTLS\Target\hardware_rng.c;Core\Src\stm32f2xx_it.c;Core\Src\stm32f2xx_hal_msp.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_cortex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_gpio.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_exti.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rng.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_uart.c;Middlewares\Third_Party\mbedTLS\library\cipher_wrap.c;Middlewares\Third_Party\mbedTLS\library\dhm.c;Middlewares\Third_Party\mbedTLS\library\ecp_curves.c;Middlewares\Third_Party\mbedTLS\library\entropy_poll.c;Middlewares\Third_Party\mbedTLS\library\md_wrap.c;Middlewares\Third_Party\mbedTLS\library\memory_buffer_alloc.c;Middlewares\Third_Party\mbedTLS\library\pem.c;Middlewares\Third_Party\mbedTLS\library\pk_wrap.c;Middlewares\Third_Party\mbedTLS\library\platform_util.c;Middlewares\Third_Party\mbedTLS\library\rsa_internal.c;Middlewares\Third_Party\mbedTLS\library\ssl_ciphersuites.c;Middlewares\Third_Party\mbedTLS\library\version_features.c;Drivers\CMSIS\Device\ST\STM32F2xx\Source\Templates\system_stm32f2xx.c;Middlewares\Third_Party\mbedTLS\include\CMakeLists.txt;Core\Src\system_stm32f2xx.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rcc_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_cortex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_flash_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_pwr_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_gpio.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_dma_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_exti.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_rng.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_tim_ex.c;Drivers\STM32F2xx_HAL_Driver\Src\stm32f2xx_hal_uart.c;Middlewares\Third_Party\mbedTLS\library\cipher_wrap.c;Middlewares\Third_Party\mbedTLS\library\dhm.c;Middlewares\Third_Party\mbedTLS\library\ecp_curves.c;Middlewares\Third_Party\mbedTLS\library\entropy_poll.c;Middlewares\Third_Party\mbedTLS\library\md_wrap.c;Middlewares\Third_Party\mbedTLS\library\memory_buffer_alloc.c;Middlewares\Third_Party\mbedTLS\library\pem.c;Middlewares\Third_Party\mbedTLS\library\pk_wrap.c;Middlewares\Third_Party\mbedTLS\library\platform_util.c;Middlewares\Third_Party\mbedTLS\library\rsa_internal.c;Middlewares\Third_Party\mbedTLS\library\ssl_ciphersuites.c;Middlewares\Third_Party\mbedTLS\library\version_features.c;Drivers\CMSIS\Device\ST\STM32F2xx\Source\Templates\system_stm32f2xx.c;Middlewares\Third_Party\mbedTLS\include\CMakeLists.txt;Core\Src\system_stm32f2xx.c;;;Middlewares\Third_Party\mbedTLS\library\cipher_wrap.c;Middlewares\Third_Party\mbedTLS\library\dhm.c;Middlewares\Third_Party\mbedTLS\library\ecp_curves.c;Middlewares\Third_Party\mbedTLS\library\entropy_poll.c;Middlewares\Third_Party\mbedTLS\library\md_wrap.c;Middlewares\Third_Party\mbedTLS\library\memory_buffer_alloc.c;Middlewares\Third_Party\mbedTLS\library\pem.c;Middlewares\Third_Party\mbedTLS\library\pk_wrap.c;Middlewares\Third_Party\mbedTLS\library\platform_util.c;Middlewares\Third_Party\mbedTLS\library\rsa_internal.c;Middlewares\Third_Party\mbedTLS\library\ssl_ciphersuites.c;Middlewares\Third_Party\mbedTLS\library\version_features.c;Middlewares\Third_Party\mbedTLS\include\CMakeLists.txt;
++HeaderPath=Drivers\STM32F2xx_HAL_Driver\Inc;Drivers\STM32F2xx_HAL_Driver\Inc\Legacy;Middlewares\Third_Party\mbedTLS\include\mbedtls;Drivers\CMSIS\Device\ST\STM32F2xx\Include;Middlewares\Third_Party\mbedTLS\include;Drivers\CMSIS\Include;MBEDTLS\App;Core\Inc;
++CDefines=MBEDTLS_CONFIG_FILE:<mbedtls_config.h>;USE_HAL_DRIVER;STM32F207xx;USE_HAL_DRIVER;USE_HAL_DRIVER;
+ 
+ [PreviousGenFiles]
+ AdvancedFolderStructure=true
+-HeaderFileListSize=3
+-HeaderFiles#0=..\Core\Inc\stm32f2xx_it.h
+-HeaderFiles#1=..\Core\Inc\stm32f2xx_hal_conf.h
+-HeaderFiles#2=..\Core\Inc\main.h
+-HeaderFolderListSize=1
+-HeaderPath#0=..\Core\Inc
++HeaderFileListSize=5
++HeaderFiles#0=..\MBEDTLS\App\mbedtls.h
++HeaderFiles#1=..\MBEDTLS\App\mbedtls_config.h
++HeaderFiles#2=..\Core\Inc\stm32f2xx_it.h
++HeaderFiles#3=..\Core\Inc\stm32f2xx_hal_conf.h
++HeaderFiles#4=..\Core\Inc\main.h
++HeaderFolderListSize=2
++HeaderPath#0=..\MBEDTLS\App
++HeaderPath#1=..\Core\Inc
+ HeaderFiles=;
+-SourceFileListSize=3
+-SourceFiles#0=..\Core\Src\stm32f2xx_it.c
+-SourceFiles#1=..\Core\Src\stm32f2xx_hal_msp.c
+-SourceFiles#2=..\Core\Src\main.c
+-SourceFolderListSize=1
+-SourcePath#0=..\Core\Src
++SourceFileListSize=5
++SourceFiles#0=..\MBEDTLS\App\mbedtls.c
++SourceFiles#1=..\MBEDTLS\Target\hardware_rng.c
++SourceFiles#2=..\Core\Src\stm32f2xx_it.c
++SourceFiles#3=..\Core\Src\stm32f2xx_hal_msp.c
++SourceFiles#4=..\Core\Src\main.c
++SourceFolderListSize=3
++SourcePath#0=..\MBEDTLS\App
++SourcePath#1=..\MBEDTLS\Target
++SourcePath#2=..\Core\Src
+ SourceFiles=;
+ 
+diff --git a/.settings/language.settings.xml b/.settings/language.settings.xml
+index b259e2b..de41676 100644
+--- a/.settings/language.settings.xml
++++ b/.settings/language.settings.xml
+@@ -5,7 +5,7 @@
+ 			<provider-reference id="org.eclipse.cdt.ui.UserLanguageSettingsProvider" ref="shared-provider"/>
+ 			<provider-reference id="org.eclipse.cdt.core.ReferencedProjectsLanguageSettingsProvider" ref="shared-provider"/>
+ 			<provider-reference id="org.eclipse.cdt.managedbuilder.core.MBSLanguageSettingsProvider" ref="shared-provider"/>
+-			<provider class="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" console="false" env-hash="-1411312617421024671" id="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" keep-relative-paths="false" name="MCU ARM GCC Built-in Compiler Settings" parameter="${COMMAND} ${FLAGS} -E -P -v -dD &quot;${INPUTS}&quot;" prefer-non-shared="true">
++			<provider class="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" console="false" env-hash="-133500513907326837" id="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" keep-relative-paths="false" name="MCU ARM GCC Built-in Compiler Settings" parameter="${COMMAND} ${FLAGS} -E -P -v -dD &quot;${INPUTS}&quot;" prefer-non-shared="true">
+ 				<language-scope id="org.eclipse.cdt.core.gcc"/>
+ 				<language-scope id="org.eclipse.cdt.core.g++"/>
+ 			</provider>
+@@ -16,7 +16,7 @@
+ 			<provider-reference id="org.eclipse.cdt.ui.UserLanguageSettingsProvider" ref="shared-provider"/>
+ 			<provider-reference id="org.eclipse.cdt.core.ReferencedProjectsLanguageSettingsProvider" ref="shared-provider"/>
+ 			<provider-reference id="org.eclipse.cdt.managedbuilder.core.MBSLanguageSettingsProvider" ref="shared-provider"/>
+-			<provider class="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" console="false" env-hash="-1411312617421024671" id="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" keep-relative-paths="false" name="MCU ARM GCC Built-in Compiler Settings" parameter="${COMMAND} ${FLAGS} -E -P -v -dD &quot;${INPUTS}&quot;" prefer-non-shared="true">
++			<provider class="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" console="false" env-hash="-133500513907326837" id="com.st.stm32cube.ide.mcu.toolchain.armnone.setup.CrossBuiltinSpecsDetector" keep-relative-paths="false" name="MCU ARM GCC Built-in Compiler Settings" parameter="${COMMAND} ${FLAGS} -E -P -v -dD &quot;${INPUTS}&quot;" prefer-non-shared="true">
+ 				<language-scope id="org.eclipse.cdt.core.gcc"/>
+ 				<language-scope id="org.eclipse.cdt.core.g++"/>
+ 			</provider>
+diff --git a/.settings/stm32cubeide.project.prefs b/.settings/stm32cubeide.project.prefs
+index e0b90b1..3736de7 100644
+--- a/.settings/stm32cubeide.project.prefs
++++ b/.settings/stm32cubeide.project.prefs
+@@ -1,3 +1,3 @@
+ 8DF89ED150041C4CBC7CB9A9CAA90856=B5CBB06D6CB2D845B207CFA30F07D844
+-DC22A860405A8BF2F2C095E5B6529F12=E8157C9A4A0ACE632AFA2D98114E3240
++DC22A860405A8BF2F2C095E5B6529F12=B5CBB06D6CB2D845B207CFA30F07D844
+ eclipse.preferences.version=1
+diff --git a/Core/Inc/gsm_fsm.h b/Core/Inc/gsm_fsm.h
+index a759236..344f3d0 100644
+--- a/Core/Inc/gsm_fsm.h
++++ b/Core/Inc/gsm_fsm.h
+@@ -22,6 +22,12 @@
+ #define SET_APN_CMD 					"AT+SAPBR=3,1,APN,"
+ #define OPEN_BEARER_CMD					"AT+SAPBR=1,1"
+ #define QUERY_BEARER_CMD				"AT+SAPBR=2,1"
++
++
++/***********************************************************************************************************************/
++/*--------------------------------------   HTTP COMAND  ----------------------------------------------------------------/
++ ************************************************************************************************************************/
++
+ #define INIT_HTTP_CONNECT				"AT+HTTPINIT"
+ #define OPEN_BEARER_PROFILE_IDENTIFIER  "AT+HTTPPARA=CID,1"
+ #define CONFIGURE_HTTP_SERVER_CMD       "AT+HTTPPARA="
+@@ -41,7 +47,27 @@
+ #define HTTTP_DATA_SEND_CMD             "AT+HTTPDATA="
+ #define HTTP_DATA_SEND_ARG_VALUE 		SIZE_OF_DATA_TO_SEND","SENDING_DATA_TIMEOUT_MS
+ 
+-/*-----------------------------------  RESPONCE MACROS ----------------------------------*/
++
++
++/***********************************************************************************************************************/
++/*---------------------------------------   FTP COMAND  ----------------------------------------------------------------/
++ ************************************************************************************************************************/
++#define  OPEN_BEARER_PROFILE_IDENTIFIER_FTP "AT+FTPCID=1" 								/// SET BEARER PROFILE IDENTIFIER
++//	{"AT+FTPSERV=ftp.gnu.org\r\n",VALID_RESPONCE,"ERROR",75000},						/// CONFIGURE HTTP SERVER
++//	{"AT+FTPPORT=21\r\n",VALID_RESPONCE,"ERROR",75000},								/// CONFIGURE PORT NUMER
++//	{"AT+FTPUN = anonymous\r\n",VALID_RESPONCE,"ERROR",75000},						/// CONFIGURE USER NAME
++//	{"AT+FTPSSL=1\r\n",VALID_RESPONCE,"ERROR",75000},									// / ADD EXPLICIT FTPS
++//	{"AT+FTPTYPE=I\r\n",VALID_RESPONCE,"ERROR",75000},								/// SET THE TYPE OF DATA TO BE TRANSFERRED
++//	{"AT+FTPGETNAME=welcome.msg\r\n",VALID_RESPONCE,"ERROR",75000},					/// SET FILE NAME
++//	{"AT+FTPGETPATH=/\r\n",VALID_RESPONCE,"ERROR",75000},								/// SET FILE PATH ON SERVER
++//	{"AT+FTPGET=1\r\n",VALID_RESPONCE,"ERROR",75000},									/// GET REQUEST TO SERVER
++//	{"AT+SAPBR=0,1\r\n",VALID_RESPONCE,"ERROR",7500},									/// CLOSE BEARER
++
++
++/*******************************************************************************************/
++/*-----------------------------------  RESPONCE MACROS ------------------------------------*/
++/*******************************************************************************************/
++
+ #define ERROR_MESSAGE 					"ERROR"
+ #define CONNECTION_LOSS					"CLOSE"
+ #define COUNT_MS						100
+diff --git a/Core/Inc/stm32f2xx_hal_conf.h b/Core/Inc/stm32f2xx_hal_conf.h
+index cfce176..db7e427 100644
+--- a/Core/Inc/stm32f2xx_hal_conf.h
++++ b/Core/Inc/stm32f2xx_hal_conf.h
+@@ -51,7 +51,7 @@
+ /*#define HAL_I2C_MODULE_ENABLED   */
+ /*#define HAL_I2S_MODULE_ENABLED   */
+ /*#define HAL_IWDG_MODULE_ENABLED   */
+-/*#define HAL_RNG_MODULE_ENABLED   */
++#define HAL_RNG_MODULE_ENABLED
+ /*#define HAL_RTC_MODULE_ENABLED   */
+ /*#define HAL_SD_MODULE_ENABLED   */
+ /*#define HAL_MMC_MODULE_ENABLED   */
+diff --git a/Core/Src/fsm.c b/Core/Src/fsm.c
+index ce8ba0b..c7c89e7 100644
+--- a/Core/Src/fsm.c
++++ b/Core/Src/fsm.c
+@@ -4,13 +4,56 @@
+ #include "stm32f2xx_hal.h"
+ #include "stm32f2xx_it.h"
+ //STM_PROJECT/GSM_UART_CODE/Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTPacket.h"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnect.h"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTPacket.h"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnect.h"
+ //#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/StackTrace.h"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnectClient.c"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSerializePublish.c"
+-#include "../../Middleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSubscribeClient.c"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTConnectClient.c"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSerializePublish.c"
++#include "../../PohoMiddleware/Thierd_party/paho.mqtt.embedded-c/MQTTPacket/src/MQTTSubscribeClient.c"
+ //extern int MQTTSerialize_connect(unsigned char* buf, int buflen, MQTTPacket_connectData* options);
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/ssl.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/entropy.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/certs.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/net_sockets.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/error.h"
++#include  "../../Middlewares/Third_Party/mbedTLS/include/mbedtls/ctr_drbg.h"
++//
++//#include "../../Middlewares/Third_Party/mbedTLS/library/ssl_tls.c"
++
++//#ifndef MBEDTLS_CONFIG_H
++//#define MBEDTLS_CONFIG_H
++
++//#include "mbedtls/config.h"
++
++// Enable necessary modules
++//#define MBEDTLS_NET_C
++//#define MBEDTLS_SSL_TLS_C
++//#define MBEDTLS_SSL_SRV_C
++//#define MBEDTLS_SSL_CLI_C
++//#define MBEDTLS_ENTROPY_C
++//#define MBEDTLS_CTR_DRBG_C
++//#define MBEDTLS_X509_CRT_PARSE_C
++//#define MBEDTLS_RSA_C
++//#define MBEDTLS_PK_C
++//
++//#include "mbedtls/check_config.h"
++//
++//#endif /* MBEDTLS_CONFIG_H */
++
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedtls\inlclude\mbedtls\ssl.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\ssl.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\entropy.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\ctr_drbg.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\error.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\net_sockets.h"
++//#include  "C:\Users\tanmay.khalas\STM_PROJECT\GSM_UART_CODE\Middlewares\Third_Party\mbedTLS\include\mbedtls\certs.h"
++
++//#include "mbedtls/ssl.h"
++//#include "mbedtls/entropy.h"
++//#include "mbedtls/ctr_drbg.h"
++//#include "mbedtls/error.h"
++//#include "mbedtls/certs.h""
++
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ 
+ //extern DLLExport int MQTTSerialize_connect(unsigned char* buf, int buflen, MQTTPacket_connectData* options);
+@@ -61,6 +104,7 @@ modemConfig userModemConfig = {
+ 
+ uartTxArg g_stUartHttpCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, NULL, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -68,16 +112,24 @@ uartTxArg g_stUartHttpCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
+-		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
+-		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
+-		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 100000},			/// HTTP METHOD GET REQUEST
+-		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
+-		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
++
++
++		{(u8 *)MQTT_START, 						CC_NULL,		     			RESPONCE_MATCH,  (u8 *)CONNECT_OK, 0, 0, 3, 50000 },
++		{(u8 *)SEND_CMD_TO_SERVER, 				CC_NULL,		     			RESPONCE_MATCH,  (u8 *)START_SEND_RSP, 0, 0, 3, 50000},
++
++//		/* HTTP COMMUNICATION COMAND GET REQUEST*/
++//		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
++//		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
++//		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
++//		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 100000},			/// HTTP METHOD GET REQUEST
++//		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
++//		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
+ 
+ };
+-uartTxArg g_stUartHttpSCmd[] =
++
++uartTxArg g_stUartHttpPostCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -85,18 +137,21 @@ uartTxArg g_stUartHttpSCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
+-		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  		   /// INIT HTTP CONNECTION
++
++		/* HTTP COMMUNICATION COMAND POST REQUEST*/
++		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
+ 		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
+ 		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)ENABLE_HTTPS_CMD,				CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// ENABLE_HTTPS_SERVICE
+-		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
++		{(u8 *)CONFIG_HTTP_CONTENT_TYPE_CMD,    (u8 *)CONTENT_TYPE_ARG,			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER_1
++		{(u8 *)HTTTP_DATA_SEND_CMD,    			(u8 *)HTTP_DATA_SEND_ARG_VALUE, RESPONCE_MATCH,  (u8 *)HTTPS_RESP_DONLOAD, 0, 0, 3, 90000 },/// CONFIGURE HTTP SERVER_2
++		{(u8 *)HTTP_DATA_VALUE_TO_SEND,    	    (u8 *)END_OF_DATA, 				RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
++		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)POST_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)HATTP_ACTION_SUCCESS, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
+ 		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
+ 		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
+-		//{}
+ };
+-
+-uartTxArg g_stUartHttpPostCmd[] =
++uartTxArg g_stUartHttpSCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -104,18 +159,21 @@ uartTxArg g_stUartHttpPostCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
+-		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  			/// INIT HTTP CONNECTION
++
++		/* HTTPS COMMUNICATION COMAND*/
++		{(u8 *)INIT_HTTP_CONNECT,   			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 0, 80000 },  		   /// INIT HTTP CONNECTION
+ 		{(u8 *)OPEN_BEARER_PROFILE_IDENTIFIER, 	CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 }, 			/// SET BEARER PROFILE IDENTIFIER
+ 		{(u8 *)CONFIGURE_HTTP_SERVER_CMD,     	(u8 *)SERVER_ADDR, 		 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)CONFIG_HTTP_CONTENT_TYPE_CMD,    (u8 *)CONTENT_TYPE_ARG,			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER_1
+-		{(u8 *)HTTTP_DATA_SEND_CMD,    			(u8 *)HTTP_DATA_SEND_ARG_VALUE, RESPONCE_MATCH,  (u8 *)HTTPS_RESP_DONLOAD, 0, 0, 3, 90000 },/// CONFIGURE HTTP SERVER_2
+-		{(u8 *)HTTP_DATA_VALUE_TO_SEND,    	    (u8 *)END_OF_DATA, 				RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// CONFIGURE HTTP SERVER
+-		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)POST_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)HATTP_ACTION_SUCCESS, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
++		{(u8 *)ENABLE_HTTPS_CMD,				CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// ENABLE_HTTPS_SERVICE
++		{(u8 *)HTTP_ACTION_CMD,               	(u8 *)GET_REQ_VALUE, 			DELAY_TYPE,  	 (u8 *)RESP_OK, 0, 0, 2, 10000 },			/// HTTP METHOD GET REQUEST
+ 		{(u8 *)HTTP_READ_CMD,     				CC_NULL, 		 				DELAY_AND_CALL_BACK_TYPE,	 (u8 *)RESP_OK, 0, (void*) &http_get_responce, 2, 10000},
+ 		{(u8 *)CLOSE_HTTP_CMD, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 50000 },			/// CLOSE HTTP CONNECTION
+ };
++
++
+ uartTxArg g_stUartMqttCmd[] =
+ {
++		/* GSM MODULE INISTIALIZE COMANDS */
+ 		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, NULL, 0 , 2, 4000},
+ 		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
+ 		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
+@@ -123,6 +181,8 @@ uartTxArg g_stUartMqttCmd[] =
+ 		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
+ 		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
+ 		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
++
++		/* MQTT CONECTIVITY COMANDS*/
+ 		{ (u8 *)MQTT_START, 					CC_NULL,		     			RESPONCE_MATCH,  (u8 *)CONNECT_OK, 0, 0, 3, 50000 },
+ 		{ (u8 *)SEND_CMD_TO_SERVER, 			CC_NULL,		     			RESPONCE_MATCH,  (u8 *)START_SEND_RSP, 0, 0, 3, 50000 },
+ 		{ (u8 *)MQTT_CONNECT, 					userModemConfig.topic_name,		RESPONCE_MATCH,  (u8 *)SUCCESS_FULLY_SEND, 0, 0, 3, 50000},
+@@ -132,6 +192,32 @@ uartTxArg g_stUartMqttCmd[] =
+ 		{ (u8 *)MQTT_SUBSCRIBE, 			    userModemConfig.topic_name,		RESPONCE_MATCH,  (u8 *)SUCCESS_FULLY_SEND, 0, 0, 3, 50000},
+ 		{ (u8 *)SEND_CMD_TO_SERVER, 			CC_NULL,		     			RESPONCE_MATCH,  (u8 *)START_SEND_RSP, 0, 0, 3, 50000 },
+ };
++uartTxArg g_stUartFtpCmd[] =
++{
++
++		{(u8 *)UART_COONECTION_CHECK,			CC_NULL,			 			RESPONCE_MATCH,  (u8 *)RESP_OK, NULL, 0 , 2, 4000},
++		{(u8 *)GSM_SIGNAL_STRENGTH,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.signal_strength,  0,2,8000},			/// CHECK SIGNAL STRENGTH
++		{(u8 *)GSM_IEMI_NUMBER_CMD,  			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, (void*)&g_stGsmResp.iemi_number,      0 ,3,90000 },			/// GET 20 DIGIT IMEI NUMER
++		{(u8 *)SET_NETWORK_TYPE_CMD,  			userModemConfig.connectionType,	RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// SET CONNECTION TYPE GPRS
++		{(u8 *)SET_APN_CMD, 		   			userModemConfig.apnName, 		RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 3, 90000 },			/// SET APN
++		{(u8 *)OPEN_BEARER_CMD,	   				CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 90000 }, 			/// OPEN BEARER
++		{(u8 *)QUERY_BEARER_CMD,     			CC_NULL,		 	 			RESPONCE_MATCH,  (u8 *)RESP_OK, 0, 0, 2, 80000 }, 			/// QUERY BEARER
++
++		/* FTP COMANDS */
++		//{},
++	/*
++	{"AT+FTPCID=1\r\n",VALID_RESPONCE,"ERROR",75000},									/// SET BEARER PROFILE IDENTIFIER
++	{"AT+FTPSERV=ftp.gnu.org\r\n",VALID_RESPONCE,"ERROR",75000},						/// CONFIGURE HTTP SERVER
++	{"AT+FTPPORT=21\r\n",VALID_RESPONCE,"ERROR",75000},								/// CONFIGURE PORT NUMER
++	{"AT+FTPUN = anonymous\r\n",VALID_RESPONCE,"ERROR",75000},						/// CONFIGURE USER NAME
++	{"AT+FTPSSL=1\r\n",VALID_RESPONCE,"ERROR",75000},									// / ADD EXPLICIT FTPS
++	{"AT+FTPTYPE=I\r\n",VALID_RESPONCE,"ERROR",75000},								/// SET THE TYPE OF DATA TO BE TRANSFERRED
++	{"AT+FTPGETNAME=welcome.msg\r\n",VALID_RESPONCE,"ERROR",75000},					/// SET FILE NAME
++	{"AT+FTPGETPATH=/\r\n",VALID_RESPONCE,"ERROR",75000},								/// SET FILE PATH ON SERVER
++	{"AT+FTPGET=1\r\n",VALID_RESPONCE,"ERROR",75000},									/// GET REQUEST TO SERVER
++	{"AT+SAPBR=0,1\r\n",VALID_RESPONCE,"ERROR",7500},									/// CLOSE BEARER
++	*/
++};
+ /***********************************************************************************************************************/
+ /*------------------------------------------------ 	PRIVATE FUNCTION DEFINATION  --------------------------------------*/
+ /***********************************************************************************************************************/
+@@ -313,7 +399,8 @@ void make_mqtt_cmd(u8 *uart_tx_buffer_u8p, u8 *length_u8p)
+ 		if (connectData.MQTTVersion == 4)
+ 		{
+ 			memcpy(uart_tx_buffer_u8p, buffer, *length_u8p);
+-		} else if (connectData.MQTTVersion == 5)
++		}
++		else if (connectData.MQTTVersion == 5)
+ 		{
+ 			/// V5 change version value by 5 and add 6 byte of data(PD) 05 11 00 00 00 00 after keep alive time
+ 			u8 index = 12;
+@@ -333,7 +420,8 @@ void make_mqtt_cmd(u8 *uart_tx_buffer_u8p, u8 *length_u8p)
+ 		if (connectData.MQTTVersion == 4)
+ 		{
+ 			memcpy(uart_tx_buffer_u8p, buffer, *length_u8p);
+-		} else if (connectData.MQTTVersion == 5)
++		}
++		else if (connectData.MQTTVersion == 5)
+ 		{
+ 
+ 			/* V5 pub add 0(PD) at after topic_name so index value will be calculate from topic name length*/
+@@ -348,13 +436,13 @@ void make_mqtt_cmd(u8 *uart_tx_buffer_u8p, u8 *length_u8p)
+ 	// Serialize the SUBSCRIBE packet
+ 	else if(memcmp(g_stUartHttpCmd[g_stUartInfo.uart_tx_command_no].comand_u8p,MQTT_SUBSCRIBE,strlen(MQTT_SUBSCRIBE)) == 0)
+ 	{
+-		s32 len = MQTTSerialize_subscribe(buffer, buffer_len, 0, packet_id, 1, &topicString, &qos);
+-		*length_u8p = len;
++		*length_u8p  = MQTTSerialize_subscribe(buffer, buffer_len, 0, packet_id, 1, &topicString, &qos);
+ 		buffer[*length_u8p++] = 0x1A;
+ 		if (connectData.MQTTVersion == 4)
+ 		{
+ 			memcpy(uart_tx_buffer_u8p, buffer, *length_u8p);
+-		} else if (connectData.MQTTVersion == 5)
++		}
++		else if (connectData.MQTTVersion == 5)
+ 		{
+ 
+ 			/* V5 sub add 0(PD) before topic_name_length so index value is 4 */
+@@ -402,8 +490,6 @@ void uart_send_command(void)
+     	{
+     		make_mqtt_cmd(g_arUartTx_u8,&final_length);
+     	}
+-
+-
+     }
+     //connack_return_codes a;
+     while ((*uart_tx_fp)(&huart2, g_arUartTx_u8, final_length) != HAL_OK)
+@@ -453,22 +539,22 @@ void addNewDataAtPosition(char *src,int sorce_length, int position, char *add_da
+ 	/*src :- hii tanmay
+ 	 * add_data_buf :- hello
+ 	 * position = 5
+-	 * aproach should be in first loop make space for new string at that position so move last elemts in right side
++	 * aproach should be in first loop make space for new string at that position so move last elements in right side
+ 	 * in second loop new string s added with position
+ 	*/
+ 	/* transfer every data and make space for adding of new string*/
+ 	 int j= sorce_length;
+-	   for(u8  i = sorce_length+add_data_size; i >= position-1+add_data_size; i--)
+-	   {
+-		   src[i-1] = src[j-1];
+-		   j--;
+-	   }
+-
+-	   /* add  new string at position */
+-	   for(u8 i = position-1; i <= position-1+(add_data_size-1); i++)
+-	   {
+-		   src[i] = *add_data_buf++;
+-	   }
++	 for(u8  i = sorce_length+add_data_size; i >= position-1+add_data_size; i--)
++	 {
++		 src[i-1] = src[j-1];
++		 j--;
++	 }
++
++	 /* add  new string at position */
++	 for(u8 i = position-1; i <= position-1+(add_data_size-1); i++)
++	 {
++		 src[i] = *add_data_buf++;
++	 }
+ }
+ 
+ void uart_state_machine(void)
+@@ -494,6 +580,10 @@ void uart_state_machine(void)
+                 uart_send_command();
+                 gOperState = WAITING_STATE;
+             }
++            if(g_stUartInfo.uart_tx_command_no > (sizeof(g_stUartHttpCmd) / sizeof(g_stUartHttpCmd[0])))
++            {
++            	//mqtt_tls_connect();
++            }
+             break;
+         }
+ 
+@@ -580,3 +670,198 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+         }
+     }
+ }
++
++//void ta_mbedtls_net_init(mbedtls_net_context *ctx)
++//{
++//    ctx->fd = -1;
++//}
++//
++//void ta_mbedtls_ssl_init(mbedtls_ssl_context *ssl)
++//{
++//    memset(ssl, 0, sizeof(mbedtls_ssl_context));
++//}
++//void ta_mbedtls_ssl_config_init(mbedtls_ssl_config *conf)
++//{
++//    memset(conf, 0, sizeof(mbedtls_ssl_config));
++//}
++//void ta_mbedtls_ctr_drbg_init( mbedtls_ctr_drbg_context *ctx )
++//{
++//    memset( ctx, 0, sizeof(mbedtls_ctr_drbg_context) );
++//}
++//void ta_mbedtls_entropy_init(mbedtls_entropy_context *ctx)
++//{
++//    mbedtls_platform_zeroize(ctx, sizeof(mbedtls_entropy_context));
++//
++//    ctx->source_count = 0;
++//
++//#if defined(MBEDTLS_ENTROPY_NV_SEED)
++//    ctx->nv_seed_file = NULL;
++//#endif
++//
++//#if defined(MBEDTLS_THREADING_C)
++//    mbedtls_mutex_init(&ctx->mutex);
++//#endif
++//
++//#if defined(MBEDTLS_HAVEGE_C)
++//    mbedtls_havege_init(&ctx->havege_data);
++//#endif
++//}
++
++//void mbedtls_ctr_drbg_update(mbedtls_ctr_drbg_context *ctx,
++//                             const unsigned char data[MBEDTLS_CTR_DRBG_SEEDLEN])
++//{
++//    unsigned char tmp[MBEDTLS_CTR_DRBG_SEEDLEN];
++//
++//    mbedtls_aes_context aes_ctx;
++//    mbedtls_aes_init(&aes_ctx);
++//
++//    mbedtls_aes_setkey_enc(&aes_ctx, ctx->key, MBEDTLS_CTR_DRBG_KEYBITS);
++//    mbedtls_ctr_drbg_update_internal(ctx, data, tmp);
++//
++//    mbedtls_aes_setkey_enc(&aes_ctx, tmp, MBEDTLS_CTR_DRBG_KEYBITS);
++//    mbedtls_ctr_drbg_update_internal(ctx, data, tmp);
++//
++//    memcpy(ctx->key, tmp, MBEDTLS_CTR_DRBG_KEYSIZE);
++//    mbedtls_aes_free(&aes_ctx);
++//    mbedtls_platform_zeroize(tmp, sizeof(tmp));
++//}
++//
++//static void mbedtls_ctr_drbg_update_internal(mbedtls_ctr_drbg_context *ctx,
++//                                             const unsigned char data[MBEDTLS_CTR_DRBG_SEEDLEN],
++//                                             unsigned char tmp[MBEDTLS_CTR_DRBG_SEEDLEN])
++//{
++//    int i;
++//    unsigned char add_input[MBEDTLS_CTR_DRBG_SEEDLEN];
++//
++//    memcpy(add_input, data, MBEDTLS_CTR_DRBG_SEEDLEN);
++//
++//    for (i = 0; i < MBEDTLS_CTR_DRBG_SEEDLEN; i++)
++//    {
++//        add_input[i] ^= ctx->counter[i % 16];
++//    }
++//
++//    mbedtls_aes_crypt_ecb(&ctx->aes_ctx, MBEDTLS_AES_ENCRYPT, add_input, tmp);
++//
++//    memcpy(ctx->counter, tmp, MBEDTLS_CTR_DRBG_BLOCKSIZE);
++//
++//    for (i = 0; i < MBEDTLS_CTR_DRBG_BLOCKSIZE; i++)
++//    {
++//        ctx->counter[i]++;
++//        if (ctx->counter[i] != 0)
++//            break;
++//    }
++//
++//    memcpy(ctx->counter + MBEDTLS_CTR_DRBG_BLOCKSIZE, add_input + MBEDTLS_CTR_DRBG_BLOCKSIZE,
++//           MBEDTLS_CTR_DRBG_BLOCKSIZE);
++//}
++//int ta_mbedtls_ctr_drbg_seed(mbedtls_ctr_drbg_context *ctx,
++//                          int (*f_entropy)(void *, unsigned char *, size_t),
++//                          void *p_entropy,
++//                          const unsigned char *custom,
++//                          size_t len)
++//{
++////    int ret;
++////    unsigned char key[MBEDTLS_CTR_DRBG_KEYSIZE];
++////    unsigned char nonce[MBEDTLS_CTR_DRBG_KEYSIZE];
++////
++////    mbedtls_ctr_drbg_init(ctx);
++////
++////    if (ctx->entropy_len == 0)
++////    {
++////        ctx->entropy_len = MBEDTLS_CTR_DRBG_ENTROPY_LEN;
++////    }
++////
++////    if ((ret = f_entropy(p_entropy, key, MBEDTLS_CTR_DRBG_KEYSIZE)) != 0)
++////    {
++////        return (ret);
++////    }
++////
++////    if ((ret = f_entropy(p_entropy, nonce, MBEDTLS_CTR_DRBG_KEYSIZE)) != 0)
++////    {
++////        return (ret);
++////    }
++////
++////    ctx->f_entropy = f_entropy;
++////    ctx->p_entropy = p_entropy;
++////
++////    if ((ret = mbedtls_ctr_drbg_update(ctx, key, nonce)) != 0)
++////    {
++////        return (ret);
++////    }
++////
++////    if (custom != NULL && len != 0)
++////    {
++////        if ((ret = mbedtls_ctr_drbg_update(ctx, custom, len)) != 0)
++////        {
++////            return (ret);
++////        }
++////    }
++//
++//    return (0);
++//}
++
++
++
++void mqtt_tls_connect()
++{
++    int ret;
++    mbedtls_net_context server_fd;
++    mbedtls_ssl_context ssl;
++    mbedtls_ssl_config conf;
++    mbedtls_entropy_context entropy;
++    mbedtls_ctr_drbg_context ctr_drbg;
++    mbedtls_x509_crt cacert;
++
++    const char *pers = "mqttx_9a2942b6";
++    const char *server_name = "broker.emqx.io";
++    const char *server_port = "8883";
++    const char *ca_cert_path = "C:/Users/tanmay.khalas/Downloads/broker.emqx.io-ca";
++
++//    mbedtls_ssl_set_bio(ssl, p_bio, f_send, f_recv, f_recv_timeout);
++    mbedtls_net_init(&server_fd);
++//        mbedtls_net_init(&server_fd);
++//        mbedtls_ssl_init(&ssl);
++//        mbedtls_ssl_config_init(&conf);
++//        mbedtls_ctr_drbg_init(&ctr_drbg);
++//        mbedtls_entropy_init(&entropy);
++//        mbedtls_x509_crt_init(&cacert);
++//
++//        if ((ret = mbedtls_ctr_drbg_seed(&ctr_drbg, mbedtls_entropy_func, &entropy,
++//                                             (const unsigned char *)pers,
++//                                             strlen(pers))) != 0) {
++//                printf("mbedtls_ctr_drbg_seed failed: %d\n", ret);
++//               // return;
++//            }
++//
++//            if ((ret = mbedtls_x509_crt_parse_file(&cacert, ca_cert_path)) != 0) {
++//                printf("mbedtls_x509_crt_parse_file failed: %d\n", ret);
++//             //   return;
++//            }
++//
++//            // Establish a TCP connection using GSM module
++//            // Implement gsm_module_connect to start a TCP connection
++//          //  ret = gsm_module_connect(server_name, server_port);
++//            if (ret != 0) {
++//                printf("gsm_module_connect failed: %d\n", ret);
++//              //  return;
++//            }
++//
++//            if ((ret = mbedtls_ssl_config_defaults(&conf,
++//                                                   MBEDTLS_SSL_IS_CLIENT,
++//                                                   MBEDTLS_SSL_TRANSPORT_STREAM,
++//                                                   MBEDTLS_SSL_PRESET_DEFAULT)) != 0) {
++//                printf("mbedtls_ssl_config_defaults failed: %d\n", ret);
++//               // return;
++//            }
++//
++//            mbedtls_ssl_conf_authmode(&conf, MBEDTLS_SSL_VERIFY_REQUIRED);
++//            mbedtls_ssl_conf_ca_chain(&conf, &cacert, NULL);
++//            mbedtls_ssl_conf_rng(&conf, mbedtls_ctr_drbg_random, &ctr_drbg);
++//
++//            if ((ret = mbedtls_ssl_setup(&ssl, &conf)) != 0) {
++//                printf("mbedtls_ssl_setup failed: %d\n", ret);
++//              //  return;
++//            }
++//
++//            mbedtls_ssl_set_hostname(&ssl, server_name);
++}
+diff --git a/Core/Src/main.c b/Core/Src/main.c
+index 3c07d52..bc424a7 100644
+--- a/Core/Src/main.c
++++ b/Core/Src/main.c
+@@ -18,10 +18,11 @@
+ /* USER CODE END Header */
+ /* Includes ------------------------------------------------------------------*/
+ #include "main.h"
+-#include "gsm_fsm.h"
++#include "mbedtls.h"
++
+ /* Private includes ----------------------------------------------------------*/
+ /* USER CODE BEGIN Includes */
+-// #include <stdint.h>
++#include "gsm_fsm.h"
+ // #include <stdio.h>
+ // #include <stdbool.h>
+ // #include <string.h>
+@@ -71,6 +72,8 @@
+ /* USER CODE END PM */
+ 
+ /* Private variables ---------------------------------------------------------*/
++RNG_HandleTypeDef hrng;
++
+ TIM_HandleTypeDef htim6;
+ 
+ UART_HandleTypeDef huart2;
+@@ -84,6 +87,7 @@ void SystemClock_Config(void);
+ static void MX_GPIO_Init(void);
+ static void MX_USART2_UART_Init(void);
+ static void MX_TIM6_Init(void);
++static void MX_RNG_Init(void);
+ /* USER CODE BEGIN PFP */
+ 
+ /* USER CODE END PFP */
+@@ -107,268 +111,304 @@ void init_uart_rx() {
+ /* USER CODE END 0 */
+ 
+ /**
+- * @brief  The application entry point.
+- * @retval int
+- */
+-int main(void) {
++  * @brief  The application entry point.
++  * @retval int
++  */
++int main(void)
++{
+ 
+-	/* USER CODE BEGIN 1 */
++  /* USER CODE BEGIN 1 */
+ 
+-	/* USER CODE END 1 */
++  /* USER CODE END 1 */
+ 
+-	/* MCU
+-	 * Configuration--------------------------------------------------------*/
++  /* MCU Configuration--------------------------------------------------------*/
+ 
+-	/* Reset of all peripherals, Initializes the Flash interface and the
+-	 * Systick. */
+-	HAL_Init();
++  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
++  HAL_Init();
+ 
+-	/* USER CODE BEGIN Init */
++  /* USER CODE BEGIN Init */
+ 
+-	/* USER CODE END Init */
++  /* USER CODE END Init */
+ 
+-	/* Configure the system clock */
+-	SystemClock_Config();
++  /* Configure the system clock */
++  SystemClock_Config();
+ 
+-	/* USER CODE BEGIN SysInit */
++  /* USER CODE BEGIN SysInit */
+ 
+-	/* USER CODE END SysInit */
++  /* USER CODE END SysInit */
+ 
+-	/* Initialize all configured peripherals */
+-	MX_GPIO_Init();
+-	MX_USART2_UART_Init();
+-	MX_TIM6_Init();
+-	/* USER CODE BEGIN 2 */
++  /* Initialize all configured peripherals */
++  MX_GPIO_Init();
++  MX_USART2_UART_Init();
++  MX_TIM6_Init();
++  MX_MBEDTLS_Init();
++  MX_RNG_Init();
++  /* USER CODE BEGIN 2 */
+ 	HAL_TIM_Base_Start_IT(&htim6);
+ 
+ 	/*store address of uart tx function in function pointer*/
+ 
+ 	defineUartRxTxFp();
+-	/* USER CODE END 2 */
++  /* USER CODE END 2 */
+ 
+-	/* Infinite loop */
+-	/* USER CODE BEGIN WHILE */
++  /* Infinite loop */
++  /* USER CODE BEGIN WHILE */
+ 	while (1)
+ 	{
+ 		uart_state_machine();
+ 	}
+-	/* USER CODE END WHILE */
++    /* USER CODE END WHILE */
+ 
+-	/* USER CODE BEGIN 3 */
++    /* USER CODE BEGIN 3 */
+ 
+-	/* USER CODE END 3 */
++  /* USER CODE END 3 */
+ }
+ 
+ /**
+- * @brief System Clock Configuration
+- * @retval None
+- */
+-void SystemClock_Config(void) {
+-	RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+-	RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+-
+-	/** Initializes the RCC Oscillators according to the specified parameters
+-	 * in the RCC_OscInitTypeDef structure.
+-	 */
+-	RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+-	RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+-	RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+-	RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+-	RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+-	RCC_OscInitStruct.PLL.PLLM = 13;
+-	RCC_OscInitStruct.PLL.PLLN = 195;
+-	RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+-	RCC_OscInitStruct.PLL.PLLQ = 5;
+-	if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
+-		Error_Handler();
+-	}
+-
+-	/** Initializes the CPU, AHB and APB buses clocks
+-	 */
+-	RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK |
+-								  RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+-	RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+-	RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+-	RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
+-	RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
+-
+-	if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_3) != HAL_OK) {
+-		Error_Handler();
+-	}
++  * @brief System Clock Configuration
++  * @retval None
++  */
++void SystemClock_Config(void)
++{
++  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
++  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
++
++  /** Initializes the RCC Oscillators according to the specified parameters
++  * in the RCC_OscInitTypeDef structure.
++  */
++  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
++  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
++  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
++  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
++  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
++  RCC_OscInitStruct.PLL.PLLM = 13;
++  RCC_OscInitStruct.PLL.PLLN = 195;
++  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
++  RCC_OscInitStruct.PLL.PLLQ = 5;
++  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
++  {
++    Error_Handler();
++  }
++
++  /** Initializes the CPU, AHB and APB buses clocks
++  */
++  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
++                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
++  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
++  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
++  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
++  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
++
++  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_3) != HAL_OK)
++  {
++    Error_Handler();
++  }
+ }
+ 
+ /**
+- * @brief TIM6 Initialization Function
+- * @param None
+- * @retval None
+- */
+-static void MX_TIM6_Init(void) {
++  * @brief RNG Initialization Function
++  * @param None
++  * @retval None
++  */
++static void MX_RNG_Init(void)
++{
+ 
+-	/* USER CODE BEGIN TIM6_Init 0 */
++  /* USER CODE BEGIN RNG_Init 0 */
+ 
+-	/* USER CODE END TIM6_Init 0 */
++  /* USER CODE END RNG_Init 0 */
+ 
+-	TIM_MasterConfigTypeDef sMasterConfig = {0};
++  /* USER CODE BEGIN RNG_Init 1 */
+ 
+-	/* USER CODE BEGIN TIM6_Init 1 */
++  /* USER CODE END RNG_Init 1 */
++  hrng.Instance = RNG;
++  if (HAL_RNG_Init(&hrng) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN RNG_Init 2 */
+ 
+-	/* USER CODE END TIM6_Init 1 */
+-	htim6.Instance = TIM6;
+-	htim6.Init.Prescaler = 59;
+-	htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
+-	htim6.Init.Period = 999;
+-	htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+-	if (HAL_TIM_Base_Init(&htim6) != HAL_OK) {
+-		Error_Handler();
+-	}
+-	sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+-	sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+-	if (HAL_TIMEx_MasterConfigSynchronization(&htim6, &sMasterConfig) !=
+-		HAL_OK) {
+-		Error_Handler();
+-	}
+-	/* USER CODE BEGIN TIM6_Init 2 */
++  /* USER CODE END RNG_Init 2 */
+ 
+-	/* USER CODE END TIM6_Init 2 */
+ }
+ 
+ /**
+- * @brief USART2 Initialization Function
+- * @param None
+- * @retval None
+- */
+-static void MX_USART2_UART_Init(void) {
+-
+-	/* USER CODE BEGIN USART2_Init 0 */
+-
+-	/* USER CODE END USART2_Init 0 */
++  * @brief TIM6 Initialization Function
++  * @param None
++  * @retval None
++  */
++static void MX_TIM6_Init(void)
++{
++
++  /* USER CODE BEGIN TIM6_Init 0 */
++
++  /* USER CODE END TIM6_Init 0 */
++
++  TIM_MasterConfigTypeDef sMasterConfig = {0};
++
++  /* USER CODE BEGIN TIM6_Init 1 */
++
++  /* USER CODE END TIM6_Init 1 */
++  htim6.Instance = TIM6;
++  htim6.Init.Prescaler = 59;
++  htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
++  htim6.Init.Period = 999;
++  htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
++  if (HAL_TIM_Base_Init(&htim6) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
++  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
++  if (HAL_TIMEx_MasterConfigSynchronization(&htim6, &sMasterConfig) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN TIM6_Init 2 */
++
++  /* USER CODE END TIM6_Init 2 */
+ 
+-	/* USER CODE BEGIN USART2_Init 1 */
++}
+ 
+-	/* USER CODE END USART2_Init 1 */
+-	huart2.Instance = USART2;
+-	huart2.Init.BaudRate = 115200;
+-	huart2.Init.WordLength = UART_WORDLENGTH_8B;
+-	huart2.Init.StopBits = UART_STOPBITS_1;
+-	huart2.Init.Parity = UART_PARITY_NONE;
+-	huart2.Init.Mode = UART_MODE_TX_RX;
+-	huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+-	huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+-	if (HAL_UART_Init(&huart2) != HAL_OK) {
+-		Error_Handler();
+-	}
+-	/* USER CODE BEGIN USART2_Init 2 */
++/**
++  * @brief USART2 Initialization Function
++  * @param None
++  * @retval None
++  */
++static void MX_USART2_UART_Init(void)
++{
++
++  /* USER CODE BEGIN USART2_Init 0 */
++
++  /* USER CODE END USART2_Init 0 */
++
++  /* USER CODE BEGIN USART2_Init 1 */
++
++  /* USER CODE END USART2_Init 1 */
++  huart2.Instance = USART2;
++  huart2.Init.BaudRate = 56000;
++  huart2.Init.WordLength = UART_WORDLENGTH_8B;
++  huart2.Init.StopBits = UART_STOPBITS_1;
++  huart2.Init.Parity = UART_PARITY_NONE;
++  huart2.Init.Mode = UART_MODE_TX_RX;
++  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
++  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
++  if (HAL_UART_Init(&huart2) != HAL_OK)
++  {
++    Error_Handler();
++  }
++  /* USER CODE BEGIN USART2_Init 2 */
++
++  /* USER CODE END USART2_Init 2 */
+ 
+-	/* USER CODE END USART2_Init 2 */
+ }
+ 
+ /**
+- * @brief GPIO Initialization Function
+- * @param None
+- * @retval None
+- */
+-static void MX_GPIO_Init(void) {
+-	GPIO_InitTypeDef GPIO_InitStruct = {0};
+-	/* USER CODE BEGIN MX_GPIO_Init_1 */
+-	/* USER CODE END MX_GPIO_Init_1 */
+-
+-	/* GPIO Ports Clock Enable */
+-	__HAL_RCC_GPIOC_CLK_ENABLE();
+-	__HAL_RCC_GPIOH_CLK_ENABLE();
+-	__HAL_RCC_GPIOA_CLK_ENABLE();
+-	__HAL_RCC_GPIOB_CLK_ENABLE();
+-	__HAL_RCC_GPIOD_CLK_ENABLE();
+-	__HAL_RCC_GPIOG_CLK_ENABLE();
+-
+-	/*Configure GPIO pin Output Level */
+-	HAL_GPIO_WritePin(GPIOB, LD1_Pin | LD3_Pin | LD2_Pin, GPIO_PIN_RESET);
+-
+-	/*Configure GPIO pin Output Level */
+-	HAL_GPIO_WritePin(USB_PowerSwitchOn_GPIO_Port, USB_PowerSwitchOn_Pin,
+-					  GPIO_PIN_RESET);
+-
+-	/*Configure GPIO pin : USER_Btn_Pin */
+-	GPIO_InitStruct.Pin = USER_Btn_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	HAL_GPIO_Init(USER_Btn_GPIO_Port, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pins : RMII_MDC_Pin RMII_RXD0_Pin RMII_RXD1_Pin */
+-	GPIO_InitStruct.Pin = RMII_MDC_Pin | RMII_RXD0_Pin | RMII_RXD1_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+-	GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
+-	HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pins : RMII_REF_CLK_Pin RMII_MDIO_Pin RMII_CRS_DV_Pin */
+-	GPIO_InitStruct.Pin = RMII_REF_CLK_Pin | RMII_MDIO_Pin | RMII_CRS_DV_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+-	GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
+-	HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pins : LD1_Pin LD3_Pin LD2_Pin */
+-	GPIO_InitStruct.Pin = LD1_Pin | LD3_Pin | LD2_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+-	HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pin : RMII_TXD1_Pin */
+-	GPIO_InitStruct.Pin = RMII_TXD1_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+-	GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
+-	HAL_GPIO_Init(RMII_TXD1_GPIO_Port, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pins : STLK_RX_Pin STLK_TX_Pin */
+-	GPIO_InitStruct.Pin = STLK_RX_Pin | STLK_TX_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+-	GPIO_InitStruct.Alternate = GPIO_AF7_USART3;
+-	HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pin : USB_PowerSwitchOn_Pin */
+-	GPIO_InitStruct.Pin = USB_PowerSwitchOn_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+-	HAL_GPIO_Init(USB_PowerSwitchOn_GPIO_Port, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pin : USB_OverCurrent_Pin */
+-	GPIO_InitStruct.Pin = USB_OverCurrent_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	HAL_GPIO_Init(USB_OverCurrent_GPIO_Port, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pins : USB_SOF_Pin USB_ID_Pin USB_DM_Pin USB_DP_Pin */
+-	GPIO_InitStruct.Pin = USB_SOF_Pin | USB_ID_Pin | USB_DM_Pin | USB_DP_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+-	GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+-	HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pin : USB_VBUS_Pin */
+-	GPIO_InitStruct.Pin = USB_VBUS_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	HAL_GPIO_Init(USB_VBUS_GPIO_Port, &GPIO_InitStruct);
+-
+-	/*Configure GPIO pins : RMII_TX_EN_Pin RMII_TXD0_Pin */
+-	GPIO_InitStruct.Pin = RMII_TX_EN_Pin | RMII_TXD0_Pin;
+-	GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+-	GPIO_InitStruct.Pull = GPIO_NOPULL;
+-	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+-	GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
+-	HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+-
+-	/* USER CODE BEGIN MX_GPIO_Init_2 */
+-	/* USER CODE END MX_GPIO_Init_2 */
++  * @brief GPIO Initialization Function
++  * @param None
++  * @retval None
++  */
++static void MX_GPIO_Init(void)
++{
++  GPIO_InitTypeDef GPIO_InitStruct = {0};
++/* USER CODE BEGIN MX_GPIO_Init_1 */
++/* USER CODE END MX_GPIO_Init_1 */
++
++  /* GPIO Ports Clock Enable */
++  __HAL_RCC_GPIOC_CLK_ENABLE();
++  __HAL_RCC_GPIOH_CLK_ENABLE();
++  __HAL_RCC_GPIOA_CLK_ENABLE();
++  __HAL_RCC_GPIOB_CLK_ENABLE();
++  __HAL_RCC_GPIOD_CLK_ENABLE();
++  __HAL_RCC_GPIOG_CLK_ENABLE();
++
++  /*Configure GPIO pin Output Level */
++  HAL_GPIO_WritePin(GPIOB, LD1_Pin|LD3_Pin|LD2_Pin, GPIO_PIN_RESET);
++
++  /*Configure GPIO pin Output Level */
++  HAL_GPIO_WritePin(USB_PowerSwitchOn_GPIO_Port, USB_PowerSwitchOn_Pin, GPIO_PIN_RESET);
++
++  /*Configure GPIO pin : USER_Btn_Pin */
++  GPIO_InitStruct.Pin = USER_Btn_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  HAL_GPIO_Init(USER_Btn_GPIO_Port, &GPIO_InitStruct);
++
++  /*Configure GPIO pins : RMII_MDC_Pin RMII_RXD0_Pin RMII_RXD1_Pin */
++  GPIO_InitStruct.Pin = RMII_MDC_Pin|RMII_RXD0_Pin|RMII_RXD1_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
++  GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
++  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
++
++  /*Configure GPIO pins : RMII_REF_CLK_Pin RMII_MDIO_Pin RMII_CRS_DV_Pin */
++  GPIO_InitStruct.Pin = RMII_REF_CLK_Pin|RMII_MDIO_Pin|RMII_CRS_DV_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
++  GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
++  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
++
++  /*Configure GPIO pins : LD1_Pin LD3_Pin LD2_Pin */
++  GPIO_InitStruct.Pin = LD1_Pin|LD3_Pin|LD2_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
++  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
++
++  /*Configure GPIO pin : RMII_TXD1_Pin */
++  GPIO_InitStruct.Pin = RMII_TXD1_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
++  GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
++  HAL_GPIO_Init(RMII_TXD1_GPIO_Port, &GPIO_InitStruct);
++
++  /*Configure GPIO pins : STLK_RX_Pin STLK_TX_Pin */
++  GPIO_InitStruct.Pin = STLK_RX_Pin|STLK_TX_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
++  GPIO_InitStruct.Alternate = GPIO_AF7_USART3;
++  HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
++
++  /*Configure GPIO pin : USB_PowerSwitchOn_Pin */
++  GPIO_InitStruct.Pin = USB_PowerSwitchOn_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
++  HAL_GPIO_Init(USB_PowerSwitchOn_GPIO_Port, &GPIO_InitStruct);
++
++  /*Configure GPIO pin : USB_OverCurrent_Pin */
++  GPIO_InitStruct.Pin = USB_OverCurrent_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  HAL_GPIO_Init(USB_OverCurrent_GPIO_Port, &GPIO_InitStruct);
++
++  /*Configure GPIO pins : USB_SOF_Pin USB_ID_Pin USB_DM_Pin USB_DP_Pin */
++  GPIO_InitStruct.Pin = USB_SOF_Pin|USB_ID_Pin|USB_DM_Pin|USB_DP_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
++  GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
++  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
++
++  /*Configure GPIO pin : USB_VBUS_Pin */
++  GPIO_InitStruct.Pin = USB_VBUS_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  HAL_GPIO_Init(USB_VBUS_GPIO_Port, &GPIO_InitStruct);
++
++  /*Configure GPIO pins : RMII_TX_EN_Pin RMII_TXD0_Pin */
++  GPIO_InitStruct.Pin = RMII_TX_EN_Pin|RMII_TXD0_Pin;
++  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
++  GPIO_InitStruct.Pull = GPIO_NOPULL;
++  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
++  GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
++  HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
++
++/* USER CODE BEGIN MX_GPIO_Init_2 */
++/* USER CODE END MX_GPIO_Init_2 */
+ }
+ 
+ /* USER CODE BEGIN 4 */
+@@ -376,32 +416,34 @@ static void MX_GPIO_Init(void) {
+ /* USER CODE END 4 */
+ 
+ /**
+- * @brief  This function is executed in case of error occurrence.
+- * @retval None
+- */
+-void Error_Handler(void) {
+-	/* USER CODE BEGIN Error_Handler_Debug */
++  * @brief  This function is executed in case of error occurrence.
++  * @retval None
++  */
++void Error_Handler(void)
++{
++  /* USER CODE BEGIN Error_Handler_Debug */
+ 	/* User can add his own implementation to report the HAL error return state
+ 	 */
+ 	__disable_irq();
+ 	while (1) {
+ 	}
+-	/* USER CODE END Error_Handler_Debug */
++  /* USER CODE END Error_Handler_Debug */
+ }
+ 
+-#ifdef USE_FULL_ASSERT
++#ifdef  USE_FULL_ASSERT
+ /**
+- * @brief  Reports the name of the source file and the source line number
+- *         where the assert_param error has occurred.
+- * @param  file: pointer to the source file name
+- * @param  line: assert_param error line source number
+- * @retval None
+- */
+-void assert_failed(u8 *file, uint32_t line) {
+-	/* USER CODE BEGIN 6 */
++  * @brief  Reports the name of the source file and the source line number
++  *         where the assert_param error has occurred.
++  * @param  file: pointer to the source file name
++  * @param  line: assert_param error line source number
++  * @retval None
++  */
++void assert_failed(uint8_t *file, uint32_t line)
++{
++  /* USER CODE BEGIN 6 */
+ 	/* User can add his own implementation to report the file name and line
+ 	   number, ex: printf("Wrong parameters value: file %s on line %d\r\n",
+ 	   file, line) */
+-	/* USER CODE END 6 */
++  /* USER CODE END 6 */
+ }
+ #endif /* USE_FULL_ASSERT */
+diff --git a/Core/Src/stm32f2xx_hal_msp.c b/Core/Src/stm32f2xx_hal_msp.c
+index cd03e97..a8a94b6 100644
+--- a/Core/Src/stm32f2xx_hal_msp.c
++++ b/Core/Src/stm32f2xx_hal_msp.c
+@@ -77,6 +77,50 @@ void HAL_MspInit(void)
+   /* USER CODE END MspInit 1 */
+ }
+ 
++/**
++* @brief RNG MSP Initialization
++* This function configures the hardware resources used in this example
++* @param hrng: RNG handle pointer
++* @retval None
++*/
++void HAL_RNG_MspInit(RNG_HandleTypeDef* hrng)
++{
++  if(hrng->Instance==RNG)
++  {
++  /* USER CODE BEGIN RNG_MspInit 0 */
++
++  /* USER CODE END RNG_MspInit 0 */
++    /* Peripheral clock enable */
++    __HAL_RCC_RNG_CLK_ENABLE();
++  /* USER CODE BEGIN RNG_MspInit 1 */
++
++  /* USER CODE END RNG_MspInit 1 */
++  }
++
++}
++
++/**
++* @brief RNG MSP De-Initialization
++* This function freeze the hardware resources used in this example
++* @param hrng: RNG handle pointer
++* @retval None
++*/
++void HAL_RNG_MspDeInit(RNG_HandleTypeDef* hrng)
++{
++  if(hrng->Instance==RNG)
++  {
++  /* USER CODE BEGIN RNG_MspDeInit 0 */
++
++  /* USER CODE END RNG_MspDeInit 0 */
++    /* Peripheral clock disable */
++    __HAL_RCC_RNG_CLK_DISABLE();
++  /* USER CODE BEGIN RNG_MspDeInit 1 */
++
++  /* USER CODE END RNG_MspDeInit 1 */
++  }
++
++}
++
+ /**
+ * @brief TIM_Base MSP Initialization
+ * This function configures the hardware resources used in this example
+diff --git a/GSM_UART_CODE.ioc b/GSM_UART_CODE.ioc
+index 23f1448..9305078 100644
+--- a/GSM_UART_CODE.ioc
++++ b/GSM_UART_CODE.ioc
+@@ -5,14 +5,18 @@ CAD.provider=
+ File.Version=6
+ GPIO.groupedBy=Group By Peripherals
+ KeepUserPlacement=false
++MBEDTLS.IPParameters=MBEDTLS_TCP_IP
++MBEDTLS.MBEDTLS_TCP_IP=0
+ Mcu.CPN=STM32F207ZGT6
+ Mcu.Family=STM32F2
+-Mcu.IP0=NVIC
+-Mcu.IP1=RCC
+-Mcu.IP2=SYS
+-Mcu.IP3=TIM6
+-Mcu.IP4=USART2
+-Mcu.IPNb=5
++Mcu.IP0=MBEDTLS
++Mcu.IP1=NVIC
++Mcu.IP2=RCC
++Mcu.IP3=RNG
++Mcu.IP4=SYS
++Mcu.IP5=TIM6
++Mcu.IP6=USART2
++Mcu.IPNb=7
+ Mcu.Name=STM32F207Z(C-E-F-G)Tx
+ Mcu.Package=LQFP144
+ Mcu.Pin0=PC13
+@@ -40,15 +44,17 @@ Mcu.Pin28=PG13
+ Mcu.Pin29=PB3
+ Mcu.Pin3=PH0-OSC_IN
+ Mcu.Pin30=PB7
+-Mcu.Pin31=VP_SYS_VS_Systick
+-Mcu.Pin32=VP_TIM6_VS_ClockSourceINT
++Mcu.Pin31=VP_MBEDTLS_VS_MBEDTLS
++Mcu.Pin32=VP_RNG_VS_RNG
++Mcu.Pin33=VP_SYS_VS_Systick
++Mcu.Pin34=VP_TIM6_VS_ClockSourceINT
+ Mcu.Pin4=PH1-OSC_OUT
+ Mcu.Pin5=PC1
+ Mcu.Pin6=PA1
+ Mcu.Pin7=PA2
+ Mcu.Pin8=PA3
+ Mcu.Pin9=PA7
+-Mcu.PinsNb=33
++Mcu.PinsNb=35
+ Mcu.ThirdPartyNb=0
+ Mcu.UserConstants=
+ Mcu.UserName=STM32F207ZGTx
+@@ -218,7 +224,7 @@ ProjectManager.ToolChainLocation=
+ ProjectManager.UAScriptAfterPath=
+ ProjectManager.UAScriptBeforePath=
+ ProjectManager.UnderRoot=true
+-ProjectManager.functionlistsort=1-SystemClock_Config-RCC-false-HAL-false,2-MX_GPIO_Init-GPIO-false-HAL-true,3-MX_USART2_UART_Init-USART2-false-HAL-true,4-MX_TIM6_Init-TIM6-false-HAL-true
++ProjectManager.functionlistsort=1-SystemClock_Config-RCC-false-HAL-false,2-MX_GPIO_Init-GPIO-false-HAL-true,3-MX_USART2_UART_Init-USART2-false-HAL-true,4-MX_TIM6_Init-TIM6-false-HAL-true,5-MX_MBEDTLS_Init-MBEDTLS-false-HAL-false
+ RCC.48MHZClocksFreq_Value=48000000
+ RCC.ADC12outputFreq_Value=72000000
+ RCC.ADC34outputFreq_Value=72000000
+@@ -285,9 +291,14 @@ TIM6.Prescaler=59
+ USART2.BaudRate=56000
+ USART2.IPParameters=VirtualMode,BaudRate
+ USART2.VirtualMode=VM_ASYNC
++VP_MBEDTLS_VS_MBEDTLS.Mode=Enabled
++VP_MBEDTLS_VS_MBEDTLS.Signal=MBEDTLS_VS_MBEDTLS
++VP_RNG_VS_RNG.Mode=RNG_Activate
++VP_RNG_VS_RNG.Signal=RNG_VS_RNG
+ VP_SYS_VS_Systick.Mode=SysTick
+ VP_SYS_VS_Systick.Signal=SYS_VS_Systick
+ VP_TIM6_VS_ClockSourceINT.Mode=Enable_Timer
+ VP_TIM6_VS_ClockSourceINT.Signal=TIM6_VS_ClockSourceINT
+ board=NUCLEO-F207ZG
+ boardIOC=true
++isbadioc=false
+diff --git a/Makefile b/Makefile
+deleted file mode 100644
+index 3b30409..0000000
+--- a/Makefile
++++ /dev/null
+@@ -1,129 +0,0 @@
+-export
+-
+-# Define what we are building
+-TARGET = blinky_cmake
+-
+-# Build input directories 
+-FIRMWARE_DIR := ${CURDIR}
+-@echo "Current Folder's Path: $(FIRMWARE_DIR)"
+-APP_INTERFACE_DIR := $(FIRMWARE_DIR)/app_interface
+-APPLICATION_DIR := $(FIRMWARE_DIR)/application
+-LINKER_DIR := $(FIRMWARE_DIR)
+-MCU_DIR := $(FIRMWARE_DIR)
+-TEST_DIR := tests
+-COVERAGE_DIR := $(TEST_DIR)/coverage
+-DOXYFILE := $(FIRMWARE_DIR)/Doxyfile
+-
+-# Output directory
+-OUTPUT_DIR = docs
+-
+-# Build output directores
+-BUILD_DIR := $(FIRMWARE_DIR)/build
+-EXE_DIR := bin
+-ANALYSIS_DIR := analytics
+-
+-# List of the application headers and sources. The APP code should be 
+-# hardware independent so that it can be used on-target, in simulation,
+-# and in unit tests. C sources are included to allow for the use of
+-# vendor C code. 
+-
+-C_INCLUDES := $(wildcard $(MCU_DIR)/Core/Inc/main.h)
+-C_INCLUDES += $(wildcard $(MCU_DIR)/Core/Inc/gsm_fsm.h)
+-# $(wildcard app_interface/Inc/*.h)\
+-# $(wildcard Drivers/STM32U5xx_HAL_Driver/Inc/*.h)\
+-# $(wildcard Drivers/STM32U5xx_HAL_Driver/Inc/Legacy/*.h)\
+-# $(wildcard Drivers/CMSIS/Device/ST/STM32U5xx/Include/*.h)\
+-# $(wildcard Drivers/CMSIS/Include/*.h)  
+-
+-# List of the microcontroller headers and sources. The MCU code should be
+-# hardware dependent and should be able to be used on-target.
+-# NOTE: The following looks messy because of how STM32CubeMx generates code
+-MCU_HEADERS   := $(shell find $(MCU_DIR) -type f -name '*.h*')#$(wildcard $(MCU_DIR)/*.h*)
+-MCU_SOURCES   := $(wildcard $(MCU_DIR)/*.cpp)
+-MCU_C_SOURCES := $(wildcard $(MCU_DIR)/Core/Src/*.c)
+-MCU_C_SOURCES += $(wildcard $(MCU_DIR)/Drivers/STM32U5xx_HAL_Driver/Src/*.c)
+-MCU_ASSEMBLY  := $(wildcard $(MCU_DIR)/*.[sS])
+-MCU_INCLUDES := $(patsubst %,-I%,$(sort $(dir $(MCU_HEADERS))))
+-
+-# List of the test headers and sources. The TEST code should be
+-# hardware independent and should be able to be used in the test harness
+-TEST_HEADERS := $(wildcard $(TEST_DIR)/*.h*)
+-TEST_SOURCES := $(wildcard $(TEST_DIR)/*.c)
+-TEST_SOURCES += $(wildcard $(TEST_DIR)/*.cpp)
+-TEST_INCLUDES := $(patsubst %,-I%,$(sort $(dir $(TEST_HEADERS))))
+-
+-# Gcov and Gcovr flags
+-GCOVR_EXCLUDE_DIR = '($(TEST_DIR))'
+-GCOVR_EXCLUDE_FLAG := --exclude $(GCOVR_EXCLUDE_DIR)
+-GCOVR_FLAGS := $(GCOVR_EXCLUDE_FLAG) --txt --html-details --html=$(COVERAGE_DIR)/coverage.html
+-# GCOVR_FLAGS := --txt --html-details --html=$(COVERAGE_DIR)/coverage.html
+-
+-MCU_APP_SOURCES := $(MCU_DIR)/Core/Src/main.c
+-MCU_APP_SOURCES += $(MCU_DIR)/Core/Src/fsm.c
+-# MCU_APP_SOURCES += $(MCU_DIR)/Core/Src/Middle_Layer.c
+-# MCU_APP_SOURCES += $(MCU_DIR)/Core/Src/NRF_Cmd_Parsing.c
+-# MCU_APP_SOURCES += $(MCU_DIR)/Core/Src/Optic_Cmd_Parsing.c
+-
+-
+-MCU_INCLUDES_PATH := -I $(MCU_DIR)/Core/Inc/
+-# MCU_INCLUDES_PATH += -I $(MCU_DIR)/Drivers/STM32U5xx_HAL_Driver/Inc/ 
+-# MCU_INCLUDES_PATH += -I $(MCU_DIR)/Drivers/STM32U5xx_HAL_Driver/Inc/Legacy/ 
+-# MCU_INCLUDES_PATH += -I $(MCU_DIR)/Drivers/CMSIS/Device/ST/STM32U5xx/Include/
+-# MCU_INCLUDES_PATH += -I $(MCU_DIR)/Drivers/CMSIS/Include/
+-
+-#######################################
+-# build targets
+-#######################################
+-
+-.PHONY: all clean mccabe_analysis doxygen unit_tests docker_image docker_run cppcheck documentation format
+-
+-all: release
+-
+-clean:
+-	-rm -fR $(BUILD_DIR)
+-	-rm -fR $(EXE_DIR)
+-	-rm -fR $(COVERAGE_DIR)
+-	-rm -fR $(OUTPUT_DIR)
+-
+-release:
+-	$(MAKE) -j -f ./$@.mk
+-		
+-mccabe_analysis:
+-	@pmccabe -vt $(MCU_APP_SOURCES)
+-	
+-# Doxygen target
+-doxygen:
+-	doxygen $(DOXYFILE)
+-
+-unit_tests:
+-	-rm -fR $(TEST_DIR)/lib
+-	-rm -fR $(TEST_DIR)/obj
+-	$(MAKE) -j CC=gcc -f $(TEST_DIR)/cpputest.mk
+-	mkdir -p $(COVERAGE_DIR)
+-	@gcovr $(GCOVR_FLAGS)
+-
+-cppcheck:
+-	cppcheck --quiet --xml --enable=style --addon=./misra.json $(MCU_INCLUDES_PATH) \
+-	 $(MCU_APP_SOURCES) max-configs=25 2>./err.xml
+-
+-cppcheck-report:
+-	/usr/bin/cppcheck-htmlreport --file=err.xml --title=LibreOffice --report-dir=cppcheck_report
+-
+-docker_image:
+-	docker build -t pulkitaras/cicd-dev .
+-
+-format:
+-	clang-format -i -style=file $(MCU_APP_SOURCES)
+-
+-docker_run:
+-	docker run --rm -it --privileged \
+-	-v "${CURDIR}:/home/app" \
+-	-v "/dev/bus/usb:/dev/bus/usb" \
+-	pulkitaras/cicd-dev:v2 bash
+-
+-#######################################
+-# dependencies
+-#######################################
+--include $(wildcard $(BUILD_DIR)/*.d)
+-
+-# *** EOF ***
+diff --git a/Middleware/Thierd_party/paho.mqtt.embedded-c b/Middleware/Thierd_party/paho.mqtt.embedded-c
+deleted file mode 160000
+index 32ad8d0..0000000
+--- a/Middleware/Thierd_party/paho.mqtt.embedded-c
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit 32ad8d0d19ac982e32f5f4358adc00e5511ecff5
